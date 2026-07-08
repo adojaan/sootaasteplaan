@@ -27,7 +27,7 @@ See [Installation Guide](#installation-guide) below.
 - 📊 Validation with correct/partial/incorrect feedback
 - ⏱️ Inactivity timer with auto-reset (60s idle → prompt, 10s more → reset)
 - 🖥️ Kiosk mode with right-click disabled and hidden exit backdoor
-- 📈 Statistics dashboard (`statistika.php`) with session analytics
+- 📈 Statistics dashboards (`statistika.php`, `dropstat.php`) with session and drop analytics
 - 🔄 Auto-update from GitHub with browser restart
 
 ---
@@ -111,6 +111,7 @@ Register-ScheduledTask -TaskName "SooTaasteplaanAutoUpdate" -Action $action -Tri
 | `auto-update.bat` | Git pull + conditional browser restart |
 | `log.php` | Server-side logging endpoint |
 | `statistika.php` | Statistics dashboard |
+| `dropstat.php` | Drop-level statistics dashboard |
 | `assets/` | Images and icons |
 
 ---
@@ -124,6 +125,16 @@ Shows:
 - Summary table with counts and average duration
 - Time series charts (daily/weekly/monthly)
 - 10×10 heatmap of card placements
+
+## Drop Statistics Dashboard
+
+Access at: `https://your-server/dropstat.php`
+
+Shows:
+- Session-level drop totals and drop count distribution
+- Correct, incorrect, and failed drops by card and slot
+- Problematic cards and slots summary
+- Daily drop activity and session duration breakdowns
 
 ---
 
