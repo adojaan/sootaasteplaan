@@ -1,12 +1,9 @@
 (() => {
   // ============ LOGGING CONFIGURATION ============
   const loggingConfig = {
-	//TODO: TEE KORDA ENNE COMMITI
     enabled: true,  // Set to false to disable logging
-    // endpoint: 'https://sootaasteplaan.metsamang.natmuseum.ut.ee/log.php',  // URL of your PHP logging script (legacy)
-    // dropLogEndpoint: 'https://sootaasteplaan.metsamang.natmuseum.ut.ee/droplog.php'  // URL for new drop logging
-    endpoint: 'log.php',  // Same-origin endpoint avoids folder/path mismatches
-    dropLogEndpoint: 'droplog.php'  // Same-origin endpoint for drop logging
+    endpoint: 'https://sootaasteplaan.metsamang.natmuseum.ut.ee/log.php',  // URL of your PHP logging script (legacy)
+    dropLogEndpoint: 'https://sootaasteplaan.metsamang.natmuseum.ut.ee/droplog.php'  // URL for new drop logging
   };
   // ================================================
 
