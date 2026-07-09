@@ -4,6 +4,7 @@ TIME_CONSUMPTION_ANALYSIS.md
 # Log files
 *.log
 game_logs.csv
+drop_logs.csv
 
 # OS generated files
 .DS_Store

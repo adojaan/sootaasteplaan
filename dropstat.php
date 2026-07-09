@@ -21,6 +21,103 @@ if (function_exists('date_default_timezone_set')) {
     date_default_timezone_set($tz);
 }
 
+$lang = (isset($_GET['lang']) && $_GET['lang'] === 'en') ? 'en' : 'et';
+
+$i18n = [
+    'et' => [
+        'page_title' => 'Soo Taasteplaan - Droppimiste statistika',
+        'back_old_stats' => '← Tagasi vanale statistikale',
+        'header' => '📊 Soo Taasteplaan - Droppimiste statistika',
+        'updated' => 'Viimati uuendatud:',
+        'total_sessions' => 'Kokku sessioone:',
+        'last_result' => 'Viimane tulemus:',
+        'no_data_title' => 'Andmeid pole veel',
+        'no_data_desc' => 'Droppide logisid ei ole veel kogutud või fail <code>drop_logs.csv</code> ei ole leitav.',
+        'results_distribution' => '🎯 Tulemuste jaotus',
+        'drop_count_summary' => '📋 Kokkuvõte droppide arvu järgi',
+        'th_drop_count' => 'Droppide arv',
+        'th_game_count' => 'Mängude arv',
+        'th_percent' => '%',
+        'th_avg_duration' => 'Kesk. kestus',
+        'in_progress' => '(pooleli)',
+        'average' => 'Keskmine',
+        'drops_per_game' => 'dropi/mäng',
+        'dynamics' => '📈 Dünaamika ajas',
+        'last_week' => 'Viimane nädal',
+        'last_month' => 'Viimane kuu',
+        'all' => 'Kõik',
+        'finished_vs_abandoned_pct' => 'Lõpetatud vs katkestatud (%)',
+        'sessions_count' => 'Sessioonide arv',
+        'avg_failed_per_session' => 'Keskmine ebaõnnestunud droppide arv sessiooni kohta',
+        'placement' => '🎲 Kaartide paigutamine slottidesse',
+        'placement_subtitle' => 'Näitab, mitu korda iga kaart droppiti igasse slotti (kõik sessioonid, kõik droppimised)',
+        'legend_correct' => 'Õiged droppimised',
+        'legend_incorrect' => 'Valed droppimised',
+        'legend_failed' => 'Ebaõnnestunud (mööda)',
+        'th_card' => 'Kaart',
+        'th_missed' => 'Mööda',
+        'problems' => '⚠️ Probleemsed kaardid ja slotid',
+        'problem_cards' => 'Kaardid, millega tehakse enim vigu',
+        'problem_slots' => 'Slotid, kuhu tehakse enim valesid droppimisi',
+        'chart_finished' => 'Lõpetatud',
+        'chart_abandoned' => 'Katkestatud',
+        'chart_count' => 'Arv',
+        'chart_failed_avg' => 'Kesk. ebaõnnestunud droppe',
+        'chart_failed_axis' => 'Arv sessiooni kohta',
+        'chart_wrong_drops' => 'Valesid droppimisi',
+        'slot_label' => 'slott',
+        'lang_et' => 'Eesti',
+        'lang_en' => 'English'
+    ],
+    'en' => [
+        'page_title' => 'Mire Restoration Plan - Drop Statistics',
+        'back_old_stats' => '← Back to legacy statistics',
+        'header' => '📊 Mire Restoration Plan - Drop Statistics',
+        'updated' => 'Last updated:',
+        'total_sessions' => 'Total sessions:',
+        'last_result' => 'Latest result:',
+        'no_data_title' => 'No data yet',
+        'no_data_desc' => 'No drop logs have been collected yet or the file <code>drop_logs.csv</code> is not available.',
+        'results_distribution' => '🎯 Result distribution',
+        'drop_count_summary' => '📋 Summary by drop count',
+        'th_drop_count' => 'Drop count',
+        'th_game_count' => 'Games',
+        'th_percent' => '%',
+        'th_avg_duration' => 'Avg duration',
+        'in_progress' => '(incomplete)',
+        'average' => 'Average',
+        'drops_per_game' => 'drops/game',
+        'dynamics' => '📈 Trends over time',
+        'last_week' => 'Last week',
+        'last_month' => 'Last month',
+        'all' => 'All',
+        'finished_vs_abandoned_pct' => 'Finished vs abandoned (%)',
+        'sessions_count' => 'Session count',
+        'avg_failed_per_session' => 'Average failed drops per session',
+        'placement' => '🎲 Card placement by slot',
+        'placement_subtitle' => 'Shows how many times each card was dropped into each slot (all sessions, all drops)',
+        'legend_correct' => 'Correct drops',
+        'legend_incorrect' => 'Incorrect drops',
+        'legend_failed' => 'Failed (missed)',
+        'th_card' => 'Card',
+        'th_missed' => 'Missed',
+        'problems' => '⚠️ Problematic cards and slots',
+        'problem_cards' => 'Cards with the most mistakes',
+        'problem_slots' => 'Slots receiving the most incorrect drops',
+        'chart_finished' => 'Finished',
+        'chart_abandoned' => 'Abandoned',
+        'chart_count' => 'Count',
+        'chart_failed_avg' => 'Avg failed drops',
+        'chart_failed_axis' => 'Count per session',
+        'chart_wrong_drops' => 'Incorrect drops',
+        'slot_label' => 'slot',
+        'lang_et' => 'Eesti',
+        'lang_en' => 'English'
+    ]
+];
+
+$t = $i18n[$lang];
+
 $csvFile = __DIR__ . '/drop_logs.csv';
 
 $cardIds = [
@@ -28,24 +125,39 @@ $cardIds = [
     'arvuti_mudel', 'taastamiskava', 'ehitusprojekt', 'teoks_tegemine', 'jarelevalve'
 ];
 
-$cardTitles = [
-    'tahame_taastada' => 'Tahaks soo taastada',
-    'kes_on_omanik' => 'Kes on omanik?',
-    'mis_on_lugu' => 'Milline on ajalugu?',
-    'palju_raha' => 'Kui palju on vaja raha?',
-    'milline_praegu' => 'Kes siin elavad?',
-    'arvuti_mudel' => 'Katseta virtuaalselt',
-    'taastamiskava' => 'Taastamiskava koostamine',
-    'ehitusprojekt' => 'Ehitusprojekti tellimine',
-    'teoks_tegemine' => 'Taastamistööd maastikul',
-    'jarelevalve' => 'Mis saab edasi?'
+$cardTitlesByLang = [
+    'et' => [
+        'tahame_taastada' => 'Tahaks soo taastada',
+        'kes_on_omanik' => 'Kes on omanik?',
+        'mis_on_lugu' => 'Milline on ajalugu?',
+        'palju_raha' => 'Kui palju on vaja raha?',
+        'milline_praegu' => 'Kes siin elavad?',
+        'arvuti_mudel' => 'Katseta virtuaalselt',
+        'taastamiskava' => 'Taastamiskava koostamine',
+        'ehitusprojekt' => 'Ehitusprojekti tellimine',
+        'teoks_tegemine' => 'Taastamistööd maastikul',
+        'jarelevalve' => 'Mis saab edasi?'
+    ],
+    'en' => [
+        'tahame_taastada' => 'We want our mire back',
+        'kes_on_omanik' => 'Who is the owner?',
+        'mis_on_lugu' => 'Uncover the history?',
+        'palju_raha' => 'Secure the funding',
+        'milline_praegu' => 'Who lives here?',
+        'arvuti_mudel' => 'Run a virtual test',
+        'taastamiskava' => 'Draft the restoration plan',
+        'ehitusprojekt' => 'Get the engineering design',
+        'teoks_tegemine' => 'Restoration on the ground',
+        'jarelevalve' => "What's next?"
+    ]
 ];
+
+$cardTitles = $cardTitlesByLang[$lang];
 
 // ============ PARSE CSV ============
 $sessions = [];
 if (file_exists($csvFile) && is_readable($csvFile)) {
     $handle = fopen($csvFile, 'r');
-    $header = fgetcsv($handle);
     while (($row = fgetcsv($handle)) !== false) {
         // CSV format: datetime,ip,trigger,total_drops,correct_drops,incorrect_drops,failed_drops,drops,usage_time_seconds
         if (count($row) >= 9) {
@@ -211,11 +323,11 @@ arsort($cardIncorrectTotal);
 // ============ OUTPUT HTML ============
 ?>
 <!DOCTYPE html>
-<html lang="et">
+<html lang="<?= htmlspecialchars($lang) ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Soo Taasteplaan - Droppimiste statistika</title>
+    <title><?= htmlspecialchars($t['page_title']) ?></title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * { box-sizing: border-box; }
@@ -295,6 +407,34 @@ arsort($cardIncorrectTotal);
             text-decoration: none;
         }
         .nav-link:hover { text-decoration: underline; }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            gap: 0.5rem;
+        }
+
+        .lang-btn {
+            padding: 0.4rem 0.7rem;
+            border: 1px solid #3f51b5;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #3f51b5;
+            background: #fff;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn.active {
+            background: #3f51b5;
+            color: #fff;
+        }
         
         @media (max-width: 768px) {
             .row { flex-direction: column; }
@@ -304,8 +444,14 @@ arsort($cardIncorrectTotal);
 </head>
 <body>
     <div class="dashboard">
-        <a href="statistika.php" class="nav-link">← Tagasi vanale statistikale</a>
-        <h1>📊 Soo Taasteplaan - Droppimiste statistika</h1>
+        <div class="header-row">
+            <a href="statistika.php?lang=<?= urlencode($lang) ?>" class="nav-link"><?= htmlspecialchars($t['back_old_stats']) ?></a>
+            <div class="lang-switch">
+                <a class="lang-btn <?= $lang === 'et' ? 'active' : '' ?>" href="?lang=et"><?= htmlspecialchars($t['lang_et']) ?></a>
+                <a class="lang-btn <?= $lang === 'en' ? 'active' : '' ?>" href="?lang=en"><?= htmlspecialchars($t['lang_en']) ?></a>
+            </div>
+        </div>
+        <h1><?= htmlspecialchars($t['header']) ?></h1>
         <?php
         $lastSubmission = '';
         if (count($sessions) > 0) {
@@ -317,33 +463,33 @@ arsort($cardIncorrectTotal);
             }
         }
         ?>
-        <p class="subtitle">Viimati uuendatud: <?= date('d.m.Y H:i') ?> | Kokku sessioone: <?= count($sessions) ?> | Viimane tulemus: <?= htmlspecialchars($lastSubmission) ?></p>
+        <p class="subtitle"><?= htmlspecialchars($t['updated']) ?> <?= date('d.m.Y H:i') ?> | <?= htmlspecialchars($t['total_sessions']) ?> <?= count($sessions) ?> | <?= htmlspecialchars($t['last_result']) ?> <?= htmlspecialchars($lastSubmission) ?></p>
         
         <?php if (count($sessions) === 0): ?>
         <div class="card no-data">
-            <h3>Andmeid pole veel</h3>
-            <p>Droppide logisid ei ole veel kogutud või fail <code>drop_logs.csv</code> ei ole leitav.</p>
+            <h3><?= htmlspecialchars($t['no_data_title']) ?></h3>
+            <p><?= $t['no_data_desc'] ?></p>
         </div>
         <?php else: ?>
         
         <!-- Overview Row -->
         <div class="row">
             <div class="card">
-                <h3>🎯 Tulemuste jaotus</h3>
+                <h3><?= htmlspecialchars($t['results_distribution']) ?></h3>
                 <div class="chart-container">
                     <canvas id="pieChart"></canvas>
                 </div>
             </div>
             
             <div class="card">
-                <h3>📋 Kokkuvõte droppide arvu järgi</h3>
+                <h3><?= htmlspecialchars($t['drop_count_summary']) ?></h3>
                 <div style="max-height: 350px; overflow-y: auto;">
                 <table>
                     <tr>
-                        <th>Droppide arv</th>
-                        <th>Mängude arv</th>
-                        <th>%</th>
-                        <th>Kesk. kestus</th>
+                        <th><?= htmlspecialchars($t['th_drop_count']) ?></th>
+                        <th><?= htmlspecialchars($t['th_game_count']) ?></th>
+                        <th><?= htmlspecialchars($t['th_percent']) ?></th>
+                        <th><?= htmlspecialchars($t['th_avg_duration']) ?></th>
                     </tr>
                     <?php 
                     $totalSessions = count($sessions);
@@ -353,15 +499,15 @@ arsort($cardIncorrectTotal);
                         $rowClass = $dropCount < 10 ? 'style="color: #999;"' : '';
                     ?>
                     <tr <?= $rowClass ?>>
-                        <td><?= $dropCount ?><?= $dropCount < 10 ? ' (pooleli)' : '' ?></td>
+                        <td><?= $dropCount ?><?= $dropCount < 10 ? ' ' . htmlspecialchars($t['in_progress']) : '' ?></td>
                         <td><?= $data['sessions'] ?></td>
                         <td><?= $pct ?>%</td>
                         <td><?= gmdate("i:s", $avgDur) ?></td>
                     </tr>
                     <?php endforeach; ?>
                     <tr style="font-weight: bold; background: #e8eaf6;">
-                        <td>Keskmine</td>
-                        <td colspan="2"><?= $avgDropsPerSession ?> dropi/mäng</td>
+                        <td><?= htmlspecialchars($t['average']) ?></td>
+                        <td colspan="2"><?= $avgDropsPerSession ?> <?= htmlspecialchars($t['drops_per_game']) ?></td>
                         <td>-</td>
                     </tr>
                 </table>
@@ -370,24 +516,24 @@ arsort($cardIncorrectTotal);
         </div>
         
         <!-- Time Series -->
-        <h2>📈 Dünaamika ajas</h2>
+        <h2><?= htmlspecialchars($t['dynamics']) ?></h2>
         
         <div class="period-selector">
-            <button class="active" data-period="week">Viimane nädal</button>
-            <button data-period="month">Viimane kuu</button>
-            <button data-period="all">Kõik</button>
+            <button class="active" data-period="week"><?= htmlspecialchars($t['last_week']) ?></button>
+            <button data-period="month"><?= htmlspecialchars($t['last_month']) ?></button>
+            <button data-period="all"><?= htmlspecialchars($t['all']) ?></button>
         </div>
         
         <div class="row">
             <div class="card">
-                <h3>Lõpetatud vs katkestatud (%)</h3>
+                <h3><?= htmlspecialchars($t['finished_vs_abandoned_pct']) ?></h3>
                 <div class="chart-container">
                     <canvas id="percentChart"></canvas>
                 </div>
             </div>
             
             <div class="card">
-                <h3>Sessioonide arv</h3>
+                <h3><?= htmlspecialchars($t['sessions_count']) ?></h3>
                 <div class="chart-container">
                     <canvas id="countChart"></canvas>
                 </div>
@@ -396,7 +542,7 @@ arsort($cardIncorrectTotal);
         
         <div class="row">
             <div class="card">
-                <h3>Keskmine ebaõnnestunud droppide arv sessiooni kohta</h3>
+                <h3><?= htmlspecialchars($t['avg_failed_per_session']) ?></h3>
                 <div class="chart-container">
                     <canvas id="failedChart"></canvas>
                 </div>
@@ -404,32 +550,32 @@ arsort($cardIncorrectTotal);
         </div>
         
         <!-- Cross Table -->
-        <h2>🎲 Kaartide paigutamine slottidesse</h2>
-        <p class="subtitle">Näitab, mitu korda iga kaart droppiti igasse slotti (kõik sessioonid, kõik droppimised)</p>
+        <h2><?= htmlspecialchars($t['placement']) ?></h2>
+        <p class="subtitle"><?= htmlspecialchars($t['placement_subtitle']) ?></p>
         
         <div class="legend">
             <div class="legend-item">
                 <div class="legend-color" style="background: rgba(76, 175, 80, 0.7);"></div>
-                <span>Õiged droppimised</span>
+                <span><?= htmlspecialchars($t['legend_correct']) ?></span>
             </div>
             <div class="legend-item">
                 <div class="legend-color" style="background: rgba(244, 67, 54, 0.7);"></div>
-                <span>Valed droppimised</span>
+                <span><?= htmlspecialchars($t['legend_incorrect']) ?></span>
             </div>
             <div class="legend-item">
                 <div class="legend-color" style="background: rgba(255, 152, 0, 0.7);"></div>
-                <span>Ebaõnnestunud (mööda)</span>
+                <span><?= htmlspecialchars($t['legend_failed']) ?></span>
             </div>
         </div>
         
         <div class="card cross-table">
             <table>
                 <tr>
-                    <th class="card-name">Kaart</th>
+                    <th class="card-name"><?= htmlspecialchars($t['th_card']) ?></th>
                     <?php for ($i = 1; $i <= 10; $i++): ?>
                     <th><?= $i ?>.</th>
                     <?php endfor; ?>
-                    <th style="background: #ff9800;">Mööda</th>
+                    <th style="background: #ff9800;"><?= htmlspecialchars($t['th_missed']) ?></th>
                 </tr>
                 <?php foreach ($cardIds as $rowIndex => $cardId): ?>
                 <tr>
@@ -476,18 +622,18 @@ arsort($cardIncorrectTotal);
         </div>
         
         <!-- Problematic cards and slots -->
-        <h2>⚠️ Probleemsed kaardid ja slotid</h2>
+        <h2><?= htmlspecialchars($t['problems']) ?></h2>
         
         <div class="row">
             <div class="card">
-                <h3>Kaardid, millega tehakse enim vigu</h3>
+                <h3><?= htmlspecialchars($t['problem_cards']) ?></h3>
                 <div class="chart-container">
                     <canvas id="problemCardsChart"></canvas>
                 </div>
             </div>
             
             <div class="card">
-                <h3>Slotid, kuhu tehakse enim valesid droppimisi</h3>
+                <h3><?= htmlspecialchars($t['problem_slots']) ?></h3>
                 <div class="chart-container">
                     <canvas id="problemSlotsChart"></canvas>
                 </div>
@@ -506,6 +652,15 @@ arsort($cardIncorrectTotal);
     const cardIncorrectTotal = <?= json_encode($cardIncorrectTotal) ?>;
     const slotIncorrectTotal = <?= json_encode($slotIncorrectTotal) ?>;
     const cardTitles = <?= json_encode($cardTitles) ?>;
+    const uiText = <?= json_encode([
+        'finished' => $t['chart_finished'],
+        'abandoned' => $t['chart_abandoned'],
+        'count' => $t['chart_count'],
+        'failedAvg' => $t['chart_failed_avg'],
+        'failedAxis' => $t['chart_failed_axis'],
+        'wrongDrops' => $t['chart_wrong_drops'],
+        'slotLabel' => $t['slot_label']
+    ]) ?>;
     
     // Colors
     const colors = {
@@ -517,7 +672,7 @@ arsort($cardIncorrectTotal);
     new Chart(document.getElementById('pieChart'), {
         type: 'doughnut',
         data: {
-            labels: ['Lõpetatud', 'Katkestatud'],
+            labels: [uiText.finished, uiText.abandoned],
             datasets: [{
                 data: [finalized, abandoned],
                 backgroundColor: [colors.finalized, colors.abandoned],
@@ -584,8 +739,8 @@ arsort($cardIncorrectTotal);
             data: {
                 labels: chartLabels,
                 datasets: [
-                    { label: 'Lõpetatud', data: percentDataFinalized, borderColor: colors.finalized, fill: false, tension: 0.3 },
-                    { label: 'Katkestatud', data: percentDataAbandoned, borderColor: colors.abandoned, fill: false, tension: 0.3 }
+                    { label: uiText.finished, data: percentDataFinalized, borderColor: colors.finalized, fill: false, tension: 0.3 },
+                    { label: uiText.abandoned, data: percentDataAbandoned, borderColor: colors.abandoned, fill: false, tension: 0.3 }
                 ]
             },
             options: {
@@ -611,14 +766,14 @@ arsort($cardIncorrectTotal);
                 labels: chartLabels,
                 datasets: [
                     {
-                        label: 'Lõpetatud',
+                        label: uiText.finished,
                         data: countDataFinalized,
                         backgroundColor: colors.finalized,
                         borderColor: colors.finalized.replace('0.8', '1'),
                         borderWidth: 1
                     },
                     {
-                        label: 'Katkestatud',
+                        label: uiText.abandoned,
                         data: countDataAbandoned,
                         backgroundColor: colors.abandoned,
                         borderColor: colors.abandoned.replace('0.8', '1'),
@@ -631,7 +786,7 @@ arsort($cardIncorrectTotal);
                 maintainAspectRatio: false,
                 scales: { 
                     x: { stacked: true },
-                    y: { stacked: true, beginAtZero: true, title: { display: true, text: 'Arv' } } 
+                    y: { stacked: true, beginAtZero: true, title: { display: true, text: uiText.count } } 
                 },
                 plugins: { legend: { position: 'bottom' } }
             }
@@ -643,7 +798,7 @@ arsort($cardIncorrectTotal);
             data: {
                 labels: chartLabels,
                 datasets: [{
-                    label: 'Kesk. ebaõnnestunud droppe',
+                    label: uiText.failedAvg,
                     data: failedAvgData,
                     borderColor: 'rgba(255, 152, 0, 0.9)',
                     backgroundColor: 'rgba(255, 152, 0, 0.2)',
@@ -654,7 +809,7 @@ arsort($cardIncorrectTotal);
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                scales: { y: { beginAtZero: true, title: { display: true, text: 'Arv sessiooni kohta' } } },
+                scales: { y: { beginAtZero: true, title: { display: true, text: uiText.failedAxis } } },
                 plugins: { legend: { display: false } }
             }
         });
@@ -681,7 +836,7 @@ arsort($cardIncorrectTotal);
         data: {
             labels: cardLabels,
             datasets: [{
-                label: 'Valesid droppimisi',
+                label: uiText.wrongDrops,
                 data: cardValues,
                 backgroundColor: 'rgba(244, 67, 54, 0.7)',
                 borderColor: 'rgba(244, 67, 54, 1)',
@@ -698,14 +853,14 @@ arsort($cardIncorrectTotal);
     });
     
     // Problem slots chart
-    const slotLabels = slotIncorrectTotal.map((_, i) => `${i + 1}. slott`);
+    const slotLabels = slotIncorrectTotal.map((_, i) => `${i + 1}. ${uiText.slotLabel}`);
     
     new Chart(document.getElementById('problemSlotsChart'), {
         type: 'bar',
         data: {
             labels: slotLabels,
             datasets: [{
-                label: 'Valesid droppimisi',
+                label: uiText.wrongDrops,
                 data: slotIncorrectTotal,
                 backgroundColor: 'rgba(244, 67, 54, 0.7)',
                 borderColor: 'rgba(244, 67, 54, 1)',

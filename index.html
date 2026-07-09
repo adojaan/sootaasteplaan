@@ -3,94 +3,97 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ordering Game</title>
+    <title></title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <!-- Screensaver (initial state before welcome) -->
     <div id="screensaver" class="screensaver" aria-hidden="false">
-      <h1 id="screensaver-title" class="screensaver-title">Soo taastamise kümme sammu</h1>
+      <h1 id="screensaver-title" class="screensaver-title"></h1>
     </div>
 
     <header class="top-bar">
-      <h1 class="game-title">Soo taastamise kümme sammu</h1>
+      <h1 id="game-title" class="game-title"></h1>
       <div class="top-actions">
-        <button id="reset-btn" class="action-btn">Tagasi algusse</button>
+        <div class="language-switcher" role="group" aria-label="">
+          <button id="lang-et" class="language-btn active" type="button" data-lang="et" aria-label="" title="">
+            <img src="assets/icons/ee.svg" alt="" />
+          </button>
+          <button id="lang-en" class="language-btn" type="button" data-lang="en" aria-label="" title="">
+            <img src="assets/icons/gb.svg" alt="" />
+          </button>
+        </div>
+        <button id="reset-btn" class="action-btn"></button>
       </div>
     </header>
     <!-- Welcome / Intro screen (initial state) -->
     <div id="welcome-screen" class="welcome-screen" aria-hidden="true" style="display: none;">
       <div class="welcome-panel">
-        <div class="welcome-body">
-          <p><b>Kujuta ette</b>, et elad külas, mis asub soo servas. Enam kui pool sajandit tagasi kaevati sinna  kuivenduskraavid, 
-            et saada sel moel juurde metsa- ning heinamaad. Nüüdseks ongi osa soost asendunud kõdusoometsaga, murakaid ja jõhvikaid peab minema otsima kaugemale, 
-            konni pole kevadeti enam kuulda ning osa kaevudest jääb suviti kuivaks. Aeg-ajalt tekib ka põlenguid,
-             mida on kuival turbapinnasel raske kustutada. Külaelanikud on hakanud arutama, kas kuivendatud turbaalast võiks uuesti saada soo… </p>
-          <p><b>Tutvu kümne sammuga</b>, mida on vaja läbida, et kuivendatud ala saaks taas kujuneda elujõuliseks sooks. 
-            Tegevuste järjekord on aga läinud lootusetult segamini. Milline oleks sinu meelest mõistlik sammude järjekord? 
-            Selles võivad sind aidata pisut pikemad selgitused iga sammu juures.</p>
+        <div id="welcome-body" class="welcome-body">
+          <p></p>
+          <p></p>
         </div>
 
         <div class="modal-actions">
-          <button id="start-btn" class="primary">Alusta</button>
+          <button id="start-btn" class="primary"></button>
         </div>
       </div>
     </div>
     <div id="game-container">
-      <div id="placeholder-column" aria-label="Ordered sequence slots">
-        <div class="placeholder-slot" data-index="0" aria-label="1. samm"></div>
+      <div id="placeholder-column" aria-label="">
+        <div class="placeholder-slot" data-index="0" aria-label=""></div>
         <div class="arrow-indicator" data-index="0" aria-hidden="true"></div>
-        <div class="placeholder-slot" data-index="1" aria-label="2. samm"></div>
+        <div class="placeholder-slot" data-index="1" aria-label=""></div>
         <div class="arrow-indicator" data-index="1" aria-hidden="true"></div>
-        <div class="placeholder-slot" data-index="2" aria-label="3. samm"></div>
+        <div class="placeholder-slot" data-index="2" aria-label=""></div>
         <div class="arrow-indicator" data-index="2" aria-hidden="true"></div>
-        <div class="placeholder-slot" data-index="3" aria-label="4. samm"></div>
+        <div class="placeholder-slot" data-index="3" aria-label=""></div>
         <div class="arrow-indicator" data-index="3" aria-hidden="true"></div>
-        <div class="placeholder-slot" data-index="4" aria-label="5. samm"></div>
+        <div class="placeholder-slot" data-index="4" aria-label=""></div>
         <div class="arrow-indicator" data-index="4" aria-hidden="true"></div>
-        <div class="placeholder-slot" data-index="5" aria-label="6. samm"></div>
+        <div class="placeholder-slot" data-index="5" aria-label=""></div>
         <div class="arrow-indicator" data-index="5" aria-hidden="true"></div>
-        <div class="placeholder-slot" data-index="6" aria-label="7. samm"></div>
+        <div class="placeholder-slot" data-index="6" aria-label=""></div>
         <div class="arrow-indicator" data-index="6" aria-hidden="true"></div>
-        <div class="placeholder-slot" data-index="7" aria-label="8. samm"></div>
+        <div class="placeholder-slot" data-index="7" aria-label=""></div>
         <div class="arrow-indicator" data-index="7" aria-hidden="true"></div>
-        <div class="placeholder-slot" data-index="8" aria-label="9. samm"></div>
+        <div class="placeholder-slot" data-index="8" aria-label=""></div>
         <div class="arrow-indicator" data-index="8" aria-hidden="true"></div>
-        <div class="placeholder-slot" data-index="9" aria-label="10. samm"></div>
+        <div class="placeholder-slot" data-index="9" aria-label=""></div>
   </div>
-  <div id="cards-container" aria-label="Available steps"></div>
+      <div id="cards-container" aria-label=""></div>
   </div>
 
     <div id="info-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
       <div class="modal-content">
-        <button class="icon-btn close-btn" data-close="info-modal" aria-label="Close information dialog">
-          <img src="assets/icons/close.svg" alt="Close" />
+        <button class="icon-btn close-btn" data-close="info-modal" aria-label="">
+          <img id="info-close-icon" src="assets/icons/close.svg" alt="" />
         </button>
         <h2 id="info-modal-title" class="modal-title"></h2>
         <p id="info-modal-subtitle" class="modal-subtitle"></p>
         <div id="info-modal-body" class="modal-body"></div>
         <div id="info-modal-actions" class="modal-actions" style="display: none;">
-          <button id="info-restart" class="primary">Tagasi algusse</button>
+          <button id="info-restart" class="primary"></button>
         </div>
       </div>
     </div>
 
     <div id="confirm-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
       <div class="modal-content">
-        <h2>Valmis!</h2>
-        <p>Väga hea! Kõik sammud soo taastumiseks on nüüd reas!</p>
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-message"></p>
         <div class="modal-actions">
-          <button id="confirm-order" class="primary">Kinnita</button>
+          <button id="confirm-order" class="primary"></button>
         </div>
       </div>
     </div>
 
     <div id="feedback-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
       <div class="modal-content">
-        <h2 id="feedback-title">Valmis!</h2>
+        <h2 id="feedback-title"></h2>
         <p id="feedback-message"></p>
         <div class="modal-actions">
-          <button id="feedback-restart" class="primary">Alusta uuesti</button>
+          <button id="feedback-restart" class="primary"></button>
         </div>
       </div>
     </div>
@@ -100,22 +103,22 @@
 
     <div id="inactivity-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
       <div class="modal-content">
-        <h2>Kas oled veel siin?</h2>
-        <p>Kas soovid jätkata või uuesti alustada?</p>
+        <h2 id="inactivity-title"></h2>
+        <p id="inactivity-message"></p>
         <div class="modal-actions">
-          <button id="inactivity-continue" class="primary">Jätka</button>
-          <button id="inactivity-reset" class="secondary">Alusta uuesti</button>
+          <button id="inactivity-continue" class="primary"></button>
+          <button id="inactivity-reset" class="secondary"></button>
         </div>
       </div>
     </div>
 
     <div id="reset-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
       <div class="modal-content">
-        <h2>Alusta uuesti?</h2>
-        <p>Kas oled kindel, et soovid uuesti alustada?</p>
+        <h2 id="reset-title"></h2>
+        <p id="reset-message"></p>
         <div class="modal-actions">
-          <button id="reset-confirm" class="primary">Jah</button>
-          <button class="secondary" data-close="reset-modal">Ei</button>
+          <button id="reset-confirm" class="primary"></button>
+          <button id="reset-cancel" class="secondary" data-close="reset-modal"></button>
         </div>
       </div>
     </div>

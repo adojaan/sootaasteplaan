@@ -113,6 +113,9 @@ $dropsJson = json_encode($sanitizedDrops, JSON_UNESCAPED_UNICODE);
 // Log file path
 $logFile = __DIR__ . '/drop_logs.csv';
 
+// CSV header
+$header = ['datetime', 'ip', 'trigger', 'total_drops', 'correct_drops', 'incorrect_drops', 'failed_drops', 'drops', 'usage_time_seconds'];
+
 // Check if file exists
 if (!file_exists($logFile)) {
     // Try to create it
@@ -122,8 +125,10 @@ if (!file_exists($logFile)) {
         echo json_encode(['error' => 'Log file does not exist and cannot be created']);
         exit;
     }
-    // Write CSV header
-    $header = ['datetime', 'ip', 'trigger', 'total_drops', 'correct_drops', 'incorrect_drops', 'failed_drops', 'drops', 'usage_time_seconds'];
+}
+
+// Ensure header exists if file is currently empty
+if (filesize($logFile) === 0) {
     $fp = fopen($logFile, 'w');
     if ($fp) {
         fputcsv($fp, $header);

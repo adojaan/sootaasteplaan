@@ -1,9 +1,12 @@
 (() => {
   // ============ LOGGING CONFIGURATION ============
   const loggingConfig = {
+	//TODO: TEE KORDA ENNE COMMITI
     enabled: true,  // Set to false to disable logging
-    endpoint: 'https://sootaasteplaan.metsamang.natmuseum.ut.ee/log.php',  // URL of your PHP logging script (legacy)
-    dropLogEndpoint: 'https://sootaasteplaan.metsamang.natmuseum.ut.ee/droplog.php'  // URL for new drop logging
+    // endpoint: 'https://sootaasteplaan.metsamang.natmuseum.ut.ee/log.php',  // URL of your PHP logging script (legacy)
+    // dropLogEndpoint: 'https://sootaasteplaan.metsamang.natmuseum.ut.ee/droplog.php'  // URL for new drop logging
+    endpoint: 'log.php',  // Same-origin endpoint avoids folder/path mismatches
+    dropLogEndpoint: 'droplog.php'  // Same-origin endpoint for drop logging
   };
   // ================================================
 
@@ -18,84 +21,194 @@
   "elements": [
     {
       "id": "tahame_taastada",
-      "title": "Tahaks soo taastada",
-      "subtitle": "Kohalikud inimesed on üldiselt nõus, et kodulähedane soo tuleks taastada.",
-      "info": "<img align='right' src='assets/images/1v1.jpg' class='modalimg'><p>Enne, kui turbaalal saab teha töid soo taastumiseks, on vaja uurida, planeerida, rääkida ja arutada, kuidas taastamistöödest oleks võimalikult palju kasu ja võimalikult vähe tüli.</p><p>Osa inimesi on ilmselt taastamistööde mõtte poolt, osa on vastu ja osal on ükskõik. Nõnda on taastamisel vaja arvestada nii kirjutatud kui ka kirjutamata reeglitega.</p><p>Kui külaelanikud on otsustanud taastamismõtetega edasi liikuda, tuleks luua näiteks mittetulundusühing või pöörduda mõne teise asutuse poole, kes saaks kogukonda aidata või esindada.</p>",
+      "image": "assets/images/1v1.jpg",
+      "title": {
+        "et": "Tahaks soo taastada",
+        "en": "We want our mire back"
+      },
+      "subtitle": {
+        "et": "Kohalikud inimesed on üldiselt nõus, et kodulähedane soo tuleks taastada.",
+        "en": "Local residents are in favor of restoring the mire near their village."
+      },
+      "infoText": {
+        "et": `<p>Enne, kui turbaalal saab teha töid soo taastumiseks, on vaja uurida, planeerida, rääkida ja arutada, kuidas taastamistöödest oleks võimalikult palju kasu ja võimalikult vähe tüli.</p><p>Osa inimesi on ilmselt taastamistööde mõtte poolt, osa on vastu ja osal on ükskõik. Nõnda on taastamisel vaja arvestada nii kirjutatud kui ka kirjutamata reeglitega.</p><p>Kui külaelanikud on otsustanud taastamismõtetega edasi liikuda, tuleks luua näiteks mittetulundusühing või pöörduda mõne teise asutuse poole, kes saaks kogukonda aidata või esindada.</p>`,
+        "en": `<p>Before restoration work can begin on a peatland, we need to research, plan, and discuss how to bring the most benefit with the least amount of trouble.</p><p>Some people will support the restoration, some will oppose it, and others won't care. Therefore, both written and unwritten rules must be factored into the project.</p><p>If the villagers decide to move forward, it might be useful to establish a non-profit organization or reach out to an agency that can help represent the community.</p>`
+      },
       "special": false,
       "autoComm": true
     },
     {
       "id": "kes_on_omanik",
-      "title": "Kes on omanik?",
-      "subtitle": "Enne tegevustega alustamist on vaja selgitada, kes on kuivendatud sooala omanik(ud).",
-      "info": "<img align='right' src='assets/images/2v1.jpg' class='modalimg'><p>Üldiselt kuuluvad Eestis suuremad sooalad riigile. Sellisel juhul vastutab nende hooldamise ja kasutamise eest Riigimetsa Majandamise Keskus (RMK). Kui maa asub kaitsealal, tuleb kindlasti suhelda ka Keskkonnaametiga, kes on kaitseala valitseja. Kui aga tegemist on eramaaga, tuleb rääkida maaomanikuga. Vahel võib juhtuda, et maad kasutab rentnik (näiteks turbakaevanduse ettevõte) - sel juhul tuleb rääkida nii omaniku kui ka kasutajaga ehk rentnikuga.</p>",
+      "image": "assets/images/2v1.jpg",
+      "title": {
+        "et": "Kes on omanik?",
+        "en": "Who is the owner?"
+      },
+      "subtitle": {
+        "et": "Enne tegevustega alustamist on vaja selgitada, kes on kuivendatud sooala omanik(ud).",
+        "en": "Before any work can begin, you must identify who owns the drained peatland."
+      },
+      "infoText": {
+        "et": `<p>Üldiselt kuuluvad Eestis suuremad sooalad riigile. Sellisel juhul vastutab nende hooldamise ja kasutamise eest Riigimetsa Majandamise Keskus (RMK). Kui maa asub kaitsealal, tuleb kindlasti suhelda ka Keskkonnaametiga, kes on kaitseala valitseja. Kui aga tegemist on eramaaga, tuleb rääkida maaomanikuga. Vahel võib juhtuda, et maad kasutab rentnik (näiteks turbakaevanduse ettevõte) - sel juhul tuleb rääkida nii omaniku kui ka kasutajaga ehk rentnikuga.</p>`,
+        "en": `<p>Generally, Estonia's largest peatlands belong to the state. In these cases, the State Forest Management Center (RMK) manages them. If the land is in a protected area, you must also consult the Environmental Board.</p><p>However, if it is private property, you need to talk to the landowner. Sometimes the land is leased to a tenant, such as a peat mining company. If so, you will need to speak with both the owner and the tenant.</p>`
+      },
       "special": false,
       "autoComm": true
     },
     {
       "id": "mis_on_lugu",
-      "title": "Milline on ajalugu?",
-      "subtitle": "Uurige vanu kaarte, pilte ja lugusid, et teada saada, milline oli kodulähedane sooala vanasti.",
-      "info": "<img align='right' src='assets/images/3v1.jpg' class='modalimg'><p>Selleks, et paremini mõista, mis toimub maastikul praegu, on hea tunda selle koha ajalugu. Aastakümnete jooksul on inimesed muutnud maastikke väga palju. Kaevatud on kraave, rajatud teid ja hooneid. Neid muutusi ei saa eirata, sest vahepeal toimunu on mõjutanud nii taimestikku, loomastikku kui ka inimeste harjumusi ja ootusi. Soo lugu aitavad kokku panna vastused nendele küsimustele:</p><ul><li>millal ja kuhu kaevati kraavid?</li><li>kus oli enne kuivenduskraave lage ala ja kus kasvasid puud?</li><li>kus asusid taliteed või vanad rajad?</li><li>kas ja kui jah, siis kus asuvad selles soos inimeste jaoks olulised kohad (nt marjakohad, pelgupaigad)?</li></ul>",
+      "image": "assets/images/3v1.jpg",
+      "title": {
+        "et": "Milline on ajalugu?",
+        "en": "Uncover the history"
+      },
+      "subtitle": {
+        "et": "Uurige vanu kaarte, pilte ja lugusid, et teada saada, milline oli kodulähedane sooala vanasti.",
+        "en": "Dive into old maps, photos, and local stories to discover what the mire was like in the past."
+      },
+      "infoText": {
+        "et": `<p>Selleks, et paremini mõista, mis toimub maastikul praegu, on hea tunda selle koha ajalugu. Aastakümnete jooksul on inimesed muutnud maastikke väga palju. Kaevatud on kraave, rajatud teid ja hooneid. Neid muutusi ei saa eirata, sest vahepeal toimunu on mõjutanud nii taimestikku, loomastikku kui ka inimeste harjumusi ja ootusi. Soo lugu aitavad kokku panna vastused nendele küsimustele:</p><ul><li>millal ja kuhu kaevati kraavid?</li><li>kus oli enne kuivenduskraave lage ala ja kus kasvasid puud?</li><li>kus asusid taliteed või vanad rajad?</li><li>kas ja kui jah, siis kus asuvad selles soos inimeste jaoks olulised kohad (nt marjakohad, pelgupaigad)?</li></ul>`,
+        "en": `<p>To better understand the landscape today, it helps to know its history. Over the decades, human activity has significantly changed this land. Ditches have been dug, roads cleared, and buildings constructed. We cannot overlook these changes, as they have impacted plants, wildlife, and community habits.</p><p>You can piece together the story of the mire by answering these questions:</p><ul><li>When and where were the ditches dug?</li><li>Where was the land open before drainage, and where did trees grow?</li><li>Where were the old winter roads or historic trails?</li><li>Are there places important to people here, like berry patches or shelters?</li></ul>`
+      },
       "special": false
     },
     {
       "id": "palju_raha",
-      "title": "Kui palju on vaja raha?",
-      "subtitle": "Koostage eelarve ja taotlege taastamistööde jaoks vajalik rahastus sobivatest fondidest.",
-      "info": "<img align='right' src='assets/images/4v1.jpg' class='modalimg'><p>Kui maaomanikult on taastamisplaanidele esialgne nõusolek olemas, saab liikuda edasi järgmise sammuga - otsida taastamistööde jaoks rahastust. Kõige kallimad on projekteerimis- ja ehitustööd soos, mis maksavad 100-1000 eurot hektari kohta. Raha aga kulub ka uuringutele.</p><p>Tänapäeval tehakse enamik soode taastamistöid projektipõhiselt, mis tähendab, et tuleb järgida rahastusreegleid ja kinni pidada tähtaegadest.</p>",
+      "image": "assets/images/4v1.jpg",
+      "title": {
+        "et": "Kui palju on vaja raha?",
+        "en": "Secure the funding"
+      },
+      "subtitle": {
+        "et": "Koostage eelarve ja taotlege taastamistööde jaoks vajalik rahastus sobivatest fondidest.",
+        "en": "Create a budget and apply for the necessary restoration grants from the appropriate funds."
+      },
+      "infoText": {
+        "et": `<p>Kui maaomanikult on taastamisplaanidele esialgne nõusolek olemas, saab liikuda edasi järgmise sammuga - otsida taastamistööde jaoks rahastust. Kõige kallimad on projekteerimis- ja ehitustööd soos, mis maksavad 100-1000 eurot hektari kohta. Raha aga kulub ka uuringutele.</p><p>Tänapäeval tehakse enamik soode taastamistöid projektipõhiselt, mis tähendab, et tuleb järgida rahastusreegleid ja kinni pidada tähtaegadest.</p>`,
+        "en": `<p>Once the landowner gives preliminary approval, the next step is to find funding for the restoration. The highest costs come from design and construction work in the mire , ranging from €100 to €1,000 per hectare in Estonia. Funds are also needed for environmental research.</p><p>Nowadays, most mire restoration is project-based. This means you must follow the strict rules of the funding grant and meet all your deadlines.</p>`
+      },
       "special": false
     },
     {
       "id": "milline_praegu",
-      "title": "Kes siin elavad?",
-      "subtitle": "Tellige esmased uuringud taastatava ala loodusliku seisundi ja kultuuriloo kohta.",
-      "info": "<img align='right' src='assets/images/5v1.jpg' class='modalimg'><p>Sageli küsitakse, kui kaugest ajast pärineva maastiku ilmet soovitakse taastada. Eesmärk ei olegi \"pöörata aega tagasi\". Eestis peetakse silmas ajavahemikku enne suuremahulisi kuivendustöid, mis toimusid alates 20. sajandi keskpaigast. Pärast seda muutus soomaastik kiiresti: kraave rajati palju ja sügavaid, mis mõjutas veetaset ja muutis sookooslused tundmatuseni.</p><p>Taastamise eesmärk on luua tingimused soo looduslikuks taastumiseks. Selleks on vaja teha mitmeid eeluuringuid ja välitöid. Näiteks käiakse läbi kõik kraavid, loendatakse liike, mõõdetakse veetaset ja hinnatakse koosluste seisundit.</p>",
+      "image": "assets/images/5v1.jpg",
+      "title": {
+        "et": "Kes siin elavad?",
+        "en": "Who lives here?"
+      },
+      "subtitle": {
+        "et": "Tellige esmased uuringud taastatava ala loodusliku seisundi ja kultuuriloo kohta.",
+        "en": "Commission baseline studies on the natural environment and the cultural history of the restoration area."
+      },
+      "infoText": {
+        "et": `<p>Sageli küsitakse, kui kaugest ajast pärineva maastiku ilmet soovitakse taastada. Eesmärk ei olegi "pöörata aega tagasi". Eestis peetakse silmas ajavahemikku enne suuremahulisi kuivendustöid, mis toimusid alates 20. sajandi keskpaigast. Pärast seda muutus soomaastik kiiresti: kraave rajati palju ja sügavaid, mis mõjutas veetaset ja muutis sookooslused tundmatuseni.</p><p>Taastamise eesmärk on luua tingimused soo looduslikuks taastumiseks. Selleks on vaja teha mitmeid eeluuringuid ja välitöid. Näiteks käiakse läbi kõik kraavid, loendatakse liike, mõõdetakse veetaset ja hinnatakse koosluste seisundit.</p>`,
+        "en": `<p>People often ask how far back in time we want to restore the landscape. The goal is not to "turn back time." In Estonia, the focus is on the era before large-scale drainage work began in the mid-20th century. After that, deep ditches rapidly changed the mire and transformed its ecosystems beyond recognition.</p><p>The purpose of restoration is to create the right conditions for the mire to recover naturally. This requires fieldwork and research. For example, researchers must inspect the ditches, count species, measure water levels, and evaluate the health of the habitats.</p>`
+      },
       "special": false
     },
     {
       "id": "suhtlus",
-      "title": "Aga ära unusta ka mõttevahetust!",
-      "subtitle": "Suhelge ja tehke koostööd erinevate huvigruppidega, keda taastamistööd vahetult mõjutavad.",
-      "info": "<img align='right' src='assets/images/6v1.jpg' class='modalimg'><p>Taastamistööde juures tuleb arvestada paljude huvigruppide kogemuste, teadmiste ning arvamustega. Kaasamiseks on palju erinevaid viise – alates koosolekutest, küsitlusuuringutest, üks-ühele vestluste ja matkadeni, õppepäevadest talguteni, seminaridest veebihääletusteni. Isegi kui kõik ei ole taastamise poolt, aitab suhtlemine välja selgitada erinevaid soove ja vajadusi, millega taastamistöödel arvestada, näiteks millised kraavid, teed ja kohad maastikul on eriliselt olulised ning mille senine kasutusviis peaks säilima. Oluline on pidev suhtlus erinevate osapooltega kogu taastamistegevuse jooksul. </p>",
+      "image": "assets/images/6v1.jpg",
+      "title": {
+        "et": "Aga ära unusta ka mõttevahetust!",
+        "en": "Don't forget the dialogue!"
+      },
+      "subtitle": {
+        "et": "Suhelge ja tehke koostööd erinevate huvigruppidega, keda taastamistööd vahetult mõjutavad.",
+        "en": "Keep the conversation going. Continue to collaborate with the stakeholders who are most affected by the restoration work."
+      },
+      "infoText": {
+        "et": `<p>Taastamistööde juures tuleb arvestada paljude huvigruppide kogemuste, teadmiste ning arvamustega. Kaasamiseks on palju erinevaid viise – alates koosolekutest, küsitlusuuringutest, üks-ühele vestluste ja matkadeni, õppepäevadest talguteni, seminaridest veebihääletusteni. Isegi kui kõik ei ole taastamise poolt, aitab suhtlemine välja selgitada erinevaid soove ja vajadusi, millega taastamistöödel arvestada, näiteks millised kraavid, teed ja kohad maastikul on eriliselt olulised ning mille senine kasutusviis peaks säilima. Oluline on pidev suhtlus erinevate osapooltega kogu taastamistegevuse jooksul. </p>`,
+        "en": `<p>Successful restoration work must factor in the experiences, knowledge, and opinions of many different community groups. There are numerous ways to involve locals, ranging from public meetings and surveys to personal conversations, guided hikes, educational workshops, volunteer days, seminars, and online voting.</p><p>Even if not everyone supports the project initially, communication helps identify the specific needs that must be respected during the project—such as which ditches, roads, and landscape features are critically important and should preserve their current use. Maintaining steady communication with all parties is vital throughout the entire restoration process.</p>`
+      },
       "special": true
     },
     {
       "id": "arvuti_mudel",
-      "title": "Katseta virtuaalselt",
-      "subtitle": "Koostage arvuti abil mudel, kuidas peaks soo taastumiseks vesi liikuma. Sealjuures ei tohi see mõjutada alasid, mis jäävad taastamisalast välja.",
-      "info": "<img align='right' src='assets/images/7v1.jpg' class='modalimg'><p>Taastamisplaanides on vaja arvestada nii looduse kui ka inimeste vajadustega - vähemalt veerežiimi muutuse võib arvutis turvaliselt läbi mängida. Kõrgusmudelite abil saab näidata erinevate lahenduste mõju vee liikumisele ning plaanida taastamistööd võimalikult suure kasu ja väikese kahjuga. Lisaks kraavide täielikule sulgemisele saab ette näha ka veevoolu aeglustavaid lahendusi nagu ülevoolupaisud või sänge looduslikumaks kujundavaid voolusuunajaid.</p><p>Soo vajab taastumiseks veetaset, mis küündib maapinna lähedale. Samuti sõltub veetase sootüübist - lagesoodes on veetase kõrgemal kui soometsades. Suletud kraavide ümbruses ja muudes madalamates kohtades võivad tekkida väikesed madalad veekogud.</p>",
+      "image": "assets/images/7v1.jpg",
+      "title": {
+        "et": "Katseta virtuaalselt",
+        "en": "Run a virtual test"
+      },
+      "subtitle": {
+        "et": "Koostage arvuti abil mudel, kuidas peaks soo taastumiseks vesi liikuma. Sealjuures ei tohi see mõjutada alasid, mis jäävad taastamisalast välja.",
+        "en": "Use computer modeling to simulate how water should flow to restore the mire. Ensure that these changes do not impact any land outside the restoration site."
+      },
+      "infoText": {
+        "et": `<p>Taastamisplaanides on vaja arvestada nii looduse kui ka inimeste vajadustega - vähemalt veerežiimi muutuse võib arvutis turvaliselt läbi mängida. Kõrgusmudelite abil saab näidata erinevate lahenduste mõju vee liikumisele ning plaanida taastamistööd võimalikult suure kasu ja väikese kahjuga. Lisaks kraavide täielikule sulgemisele saab ette näha ka veevoolu aeglustavaid lahendusi nagu ülevoolupaisud või sänge looduslikumaks kujundavaid voolusuunajaid.</p><p>Soo vajab taastumiseks veetaset, mis küündib maapinna lähedale. Samuti sõltub veetase sootüübist - lagesoodes on veetase kõrgemal kui soometsades. Suletud kraavide ümbruses ja muudes madalamates kohtades võivad tekkida väikesed madalad veekogud.</p>`,
+        "en": `<p>Restoration plans must balance the needs of both nature and local communities. Fortunately, changes in the water flow can be safely simulated on a computer first. By using elevation models, you can visualize the impact of various layouts to maximize benefits and minimize damage.</p><p>In addition to completely closing old ditches, you can use flow-slowing structures – such as overflow weirs or natural current deflectors – to shape the stream beds.</p><p>For a mire to fully recover, the water level must reach close to the ground surface. The exact depth depends on the ecosystem: open mires require higher water tables than forested wetlands. Be prepared for small, shallow pools to form around closed ditches and in low-lying areas.</p>`
+      },
       "special": false
     },
     {
       "id": "taastamiskava",
-      "title": "Taastamiskava koostamine",
-      "subtitle": "Koostage kogutud andmete põhjal taastamiskava, mida saab hakata erinevate huvigruppidega läbi arutama.",
-      "info": "<img align='right' src='assets/images/8v1.jpg' class='modalimg'><p>Taastamiskavas võetakse kokku seniste uurimistööde tulemused. Nende põhjal kujuneb parem ettekujutus, kus, mida ja kuidas muuta maastikus, et soo saaks hakata taastuma. Näiteks sisaldab taastamiskava ettepanekuid, milliste liikide elutingimusi soovitakse parandada, kus ja kuidas tõsta veetaset, millised sookooslused hakkavad taastamise järel kujunema või kuhu teha jalutusrada.</p>",
+      "image": "assets/images/8v1.jpg",
+      "title": {
+        "et": "Taastamiskava koostamine",
+        "en": "Draft the restoration plan"
+      },
+      "subtitle": {
+        "et": "Koostage kogutud andmete põhjal taastamiskava, mida saab hakata erinevate huvigruppidega läbi arutama.",
+        "en": "Create a restoration plan based on your data, then present it to stakeholders for feedback and discussion."
+      },
+      "infoText": {
+        "et": `<p>Taastamiskavas võetakse kokku seniste uurimistööde tulemused. Nende põhjal kujuneb parem ettekujutus, kus, mida ja kuidas muuta maastikus, et soo saaks hakata taastuma. Näiteks sisaldab taastamiskava ettepanekuid, milliste liikide elutingimusi soovitakse parandada, kus ja kuidas tõsta veetaset, millised sookooslused hakkavad taastamise järel kujunema või kuhu teha jalutusrada.</p>`,
+        "en": `<p>The restoration plan summarizes all the field research gathered so far. Based on these findings, a clear picture forms of where, what, and how to change the landscape so the mire can begin to recover. For example, the plan highlights which species' habitats to improve, where and how to raise water levels, what ecosystems will develop after restoration, and where to build a community walking trail, if needed.</p>`
+      },
       "special": false,
       "autoComm": true
     },
     {
       "id": "ehitusprojekt",
-      "title": "Ehitusprojekti tellimine",
-      "subtitle": "Tellige taastamiskava põhjal töödele ehitusprojekt.",
-      "info": "<img align='right' src='assets/images/9v1.jpg' class='modalimg'><p>Kui peale pikemaid või lühemaid aruteluringe on taastamiskava täiendatud, teevad insenerid uuringud ja koostavad ehitusprojekti, milles on kirjas, kuidas peavad paisud olema ehitatud. Samuti on vaja nuputada, kuidas ja kuhu pääseb ligi kopaga, aga kuhu vaid jalgsi - neid paise ei saa rajada masinate abil, vaid näiteks talgute korras käsitsi. Kui ehitusprojekt on valmis, tuleb see uuesti kooskõlastada erinevate osapooltega ja välja kuulutada taastamistööde hange.</p>",
+      "image": "assets/images/9v1.jpg",
+      "title": {
+        "et": "Ehitusprojekti tellimine",
+        "en": "Get the engineering design"
+      },
+      "subtitle": {
+        "et": "Tellige taastamiskava põhjal töödele ehitusprojekt.",
+        "en": "Based on the restoration plan, commission a detailed engineering design to guide the physical construction."
+      },
+      "infoText": {
+        "et": `<p>Kui peale pikemaid või lühemaid aruteluringe on taastamiskava täiendatud, teevad insenerid uuringud ja koostavad ehitusprojekti, milles on kirjas, kuidas peavad paisud olema ehitatud. Samuti on vaja nuputada, kuidas ja kuhu pääseb ligi kopaga, aga kuhu vaid jalgsi - neid paise ei saa rajada masinate abil, vaid näiteks talgute korras käsitsi. Kui ehitusprojekt on valmis, tuleb see uuesti kooskõlastada erinevate osapooltega ja välja kuulutada taastamistööde hange.</p>`,
+        "en": `<p>After the restoration plan is refined through community discussions, engineers will conduct site studies and draft the final blueprints detailing how the dams must be built. It is also necessary to map out logistics– figuring out where excavators can gain access and where the ground only allows foot travel. In fragile areas, machinery cannot be used; instead, dams must be built by hand through community volunteer camps. Once the construction project is ready, it must be cleared with all stakeholders before launching the public building contract.</p>`
+      },
       "special": false,
       "autoComm": true
     },
     {
       "id": "teoks_tegemine",
-      "title": "Taastamistööd maastikul",
-      "subtitle": "Ehitusprojekti põhjal rajatakse kraavidesse paisud.",
-      "info": "<img align='right' src='assets/images/10v1.jpg' class='modalimg'><p>Põhiline taastamistegevus Eesti soodes on paisude rajamine kuivenduskraavidele, mida üldjuhul teevad sobivat tehnikat ja oskusi omavad ettevõtted. Väiksemaid töid saab teha ka talgute abil. Et masinad pääseksid õigetesse kohtadesse ligi, rajatakse neile liikumisteid ehk trasse, mille käigus püütakse võtta maha nii vähe puid, kui võimalik.</p><p>Paisu ehitamine näeb välja nagu hambaaugu parandus - esmalt puhastatakse kraavi põhi ja küljed mudast, taimedest ja nende juurtest ning ehitatakse ajutine veetõke, et paisu tegemise koht oleks ehitamise ajal korraks kuiv. Seejärel võtab kopp mitme meetri kauguselt turvast ning asetab kraavi põhja kuni pais on soovitud kõrgusega. Selleks, et vesi valguks kraavi süvendist ümbritsevale maapinnale, tehakse paisule kraavi pervele tiivad - pannakse kraavile justkui plaaster. Kõige lõpus kaetakse pais mätastega.</p>",
+      "image": "assets/images/10v1.jpg",
+      "title": {
+        "et": "Taastamistööd maastikul",
+        "en": "Restoration on the ground"
+      },
+      "subtitle": {
+        "et": "Ehitusprojekti põhjal rajatakse kraavidesse paisud.",
+        "en": "Following the engineering design, dams are built across the ditches to keep water in the ground."
+      },
+      "infoText": {
+        "et": `<p>Põhiline taastamistegevus Eesti soodes on paisude rajamine kuivenduskraavidele, mida üldjuhul teevad sobivat tehnikat ja oskusi omavad ettevõtted. Väiksemaid töid saab teha ka talgute abil. Et masinad pääseksid õigetesse kohtadesse ligi, rajatakse neile liikumisteid ehk trasse, mille käigus püütakse võtta maha nii vähe puid, kui võimalik.</p><p>Paisu ehitamine näeb välja nagu hambaaugu parandus - esmalt puhastatakse kraavi põhi ja küljed mudast, taimedest ja nende juurtest ning ehitatakse ajutine veetõke, et paisu tegemise koht oleks ehitamise ajal korraks kuiv. Seejärel võtab kopp mitme meetri kauguselt turvast ning asetab kraavi põhja kuni pais on soovitud kõrgusega. Selleks, et vesi valguks kraavi süvendist ümbritsevale maapinnale, tehakse paisule kraavi pervele tiivad - pannakse kraavile justkui plaaster. Kõige lõpus kaetakse pais mätastega.</p>`,
+        "en": `<p>The primary restoration work in Estonian mires is building dams across drainage ditches. This is typically done by specialized crews with heavy equipment, though smaller tasks can be managed by volunteer groups. To give machinery access, routes are cleared through the forest, taking care to cut down as few trees as possible.</p><p>Constructing a dam is a lot like filling a cavity in a tooth. First, the bottom and sides of the ditch are cleared of mud, plants, and roots. A temporary barrier is then built to keep the work area as dry as possible. Next, an excavator scoops up local peat and packs it into the ditch until the dam reaches the right height. To force the trapped water to spill over the banks and back onto the dry land, wide "wings" are built on either side—acting like a bandage for the landscape. Finally, the completed dam is covered with natural turf.</p>`
+      },
       "special": false,
       "autoComm": true
     },
     {
       "id": "jarelevalve",
-      "title": "Mis saab edasi?",
-      "subtitle": "Järgnevate aastate jooksul saab jälgida, kuidas soo hakkab taastuma.",
-      "info": "<img align='right' src='assets/images/11v1.jpg' class='modalimg'><p>Mõne aasta jooksul kaovad maastikul taastamistööde jäljed ning ala võtab tasapisi soisema ilme. Uurimistööde käigus hinnatakse, kas näiteks soole iseloomulikud liigid on hakanud tagasi tulema, kuidas veetase aasta lõikes ühtlustub, kas vanadel turbakaevandusaladel kattub pinnas sootaimestikuga.</p><p>Väike osa kuivendamise järgselt kasvama hakanud puudest võivad hukkuda, kuid toitainete olemasolul tulevad asemele uued, kelle juurestik on kohanenud kõrge veetasemega. Osa metsa jääbki hõredam või tekivad ka lagedamad alad. Surnud puud pakuvad elupaika uutele liikidele, kes vajavadki lagupuitu. Ühtlasi väheneb üleujutuste oht, kuna soo hoiab ka sadudest tingitud liigvett paremini kinni. Tulekahju korral ei levi tuli märjas turbapinnases nii hõlpsasti. Taastuvat sood ja tema väärtusi saab näidata külalistele ja käia loomulikult nautimas eelkõige ise.</p>",
+      "image": "assets/images/11v1.jpg",
+      "title": {
+        "et": "Mis saab edasi?",
+        "en": "What's next?"
+      },
+      "subtitle": {
+        "et": "Järgnevate aastate jooksul saab jälgida, kuidas soo hakkab taastuma.",
+        "en": "In the coming years, you can watch as the mire begins its journey to recovery"
+      },
+      "infoText": {
+        "et": `<p>Mõne aasta jooksul kaovad maastikul taastamistööde jäljed ning ala võtab tasapisi soisema ilme. Uurimistööde käigus hinnatakse, kas näiteks soole iseloomulikud liigid on hakanud tagasi tulema, kuidas veetase aasta lõikes ühtlustub, kas vanadel turbakaevandusaladel kattub pinnas sootaimestikuga.</p><p>Väike osa kuivendamise järgselt kasvama hakanud puudest võivad hukkuda, kuid toitainete olemasolul tulevad asemele uued, kelle juurestik on kohanenud kõrge veetasemega. Osa metsa jääbki hõredam või tekivad ka lagedamad alad. Surnud puud pakuvad elupaika uutele liikidele, kes vajavadki lagupuitu. Ühtlasi väheneb üleujutuste oht, kuna soo hoiab ka sadudest tingitud liigvett paremini kinni. Tulekahju korral ei levi tuli märjas turbapinnases nii hõlpsasti. Taastuvat sood ja tema väärtusi saab näidata külalistele ja käia loomulikult nautimas eelkõige ise.</p>`,
+        "en": `<p>Within a few years, traces of the restoration work will disappear from the landscape, and the area will gradually regain its natural mire appearance. Future monitoring will track whether characteristic species of the mire are returning, how water levels balance out across the seasons, and if vegetation is successfully carpeting old peat-mining sites.</p><p>A small portion of the trees that grew during the dry drainage years may die off. However, they will be replaced by new growth perfectly adapted to high water tables, leaving the forest beautifully sparse and open. These dead trees are incredibly valuable, providing key habitats for species that rely on decaying wood. At the same time, the risk of flooding drops because the wet soil absorbs heavy rainfall, and damp peat acts as a natural barrier against forest fires. Now, you can proudly show off this recovering ecosystem to visitors – and, of course, enjoy its peace and beauty yourself.</p>`
+      },
       "special": false
     }
   ],
@@ -151,6 +264,121 @@
   }
 };
 
+  const uiTranslations = {
+    et: {
+      htmlLang: 'et',
+      languageSelector: 'Keele valik',
+      languageEtAria: 'Vali eesti keel',
+      languageEtTitle: 'Eesti',
+      languageEtAlt: 'Eesti',
+      languageEnAria: 'Switch to English',
+      languageEnTitle: 'English',
+      languageEnAlt: 'English',
+      pageTitle: 'Soo taastamise kümme sammu',
+      gameTitle: 'Soo taastamise kümme sammu',
+      welcomeBodyHtml: `<p><b>Kujuta ette</b>, et elad külas, mis asub soo servas. Enam kui pool sajandit tagasi kaevati sinna  kuivenduskraavid, 
+            et saada sel moel juurde metsa- ning heinamaad. Nüüdseks ongi osa soost asendunud kõdusoometsaga, murakaid ja jõhvikaid peab minema otsima kaugemale, 
+            konni pole kevadeti enam kuulda ning osa kaevudest jääb suviti kuivaks. Aeg-ajalt tekib ka põlenguid,
+             mida on kuival turbapinnasel raske kustutada. Külaelanikud on hakanud arutama, kas kuivendatud turbaalast võiks uuesti saada soo… </p>
+          <p><b>Tutvu kümne sammuga</b>, mida on vaja läbida, et kuivendatud ala saaks taas kujuneda elujõuliseks sooks. 
+            Tegevuste järjekord on aga läinud lootusetult segamini. Milline oleks sinu meelest mõistlik sammude järjekord? 
+            Selles võivad sind aidata pisut pikemad selgitused iga sammu juures.</p>`,
+      reset: 'Tagasi algusse',
+      start: 'Alusta',
+      orderedSlots: 'Järjestatud sammude kohad',
+      availableSteps: 'Saadaval sammud',
+      stepLabel: 'samm',
+      closeInfo: 'Sulge infodialoog',
+      close: 'Sulge',
+      confirmTitle: 'Valmis!',
+      confirmMessage: 'Väga hea! Kõik sammud soo taastumiseks on nüüd reas!',
+      confirmOrder: 'Kinnita',
+      feedbackTitle: 'Valmis!',
+      feedbackRestart: 'Alusta uuesti',
+      inactivityTitle: 'Kas oled veel siin?',
+      inactivityMessage: 'Kas soovid jätkata või uuesti alustada?',
+      inactivityContinue: 'Jätka',
+      inactivityReset: 'Alusta uuesti',
+      resetTitle: 'Alusta uuesti?',
+      resetMessage: 'Kas oled kindel, et soovid uuesti alustada?',
+      resetConfirm: 'Jah',
+      resetCancel: 'Ei',
+      kioskExitConfirm: 'Väljuda kioskirežiimist?',
+      infoAlt: 'Lisainfo',
+      wrongDrop: [
+        'Kisub väheke rappa',
+        'Uups! See läks veidi metsa',
+        'Mitte päris nii…',
+        'Proovi uuesti!'
+      ],
+      feedbackMessages: {
+        correct: 'Tundub, et oled soode taastamisega lähemalt kokku puutunud.',
+        partial: 'Nuputa pisut veel, kas neid tegevusi on ikka võimalik teha sellises järjekorras.',
+        incorrect: 'Proovi veel.'
+      }
+    },
+    en: {
+      htmlLang: 'en',
+      languageSelector: 'Language selector',
+      languageEtAria: 'Switch to Estonian',
+      languageEtTitle: 'Estonian',
+      languageEtAlt: 'Estonian',
+      languageEnAria: 'Switch to English',
+      languageEnTitle: 'English',
+      languageEnAlt: 'English',
+      pageTitle: 'Ten steps of mire restoration',
+      gameTitle: 'Ten steps of mire restoration',
+      welcomeBodyHtml: `<p><b>Imagine living</b> in a village nestled at the edge of a mire. Over half a century ago, drainage ditches were carved into the land to make room for forests and hayfields. Today, part of that mire has turned into drained peatland forest; you have to wander much further to find cloudberries and cranberries, the frogs no longer herald the spring, and some of the wells run dry in the heat of summer. Now and then, fires break out - stubborn blazes that are nearly impossible to quench on the parched peat.</p>
+
+    <p>The villagers have begun to wonder: could this dry ground ever become a living mire again?</p>
+
+    <p><b>Explore the ten steps</b> needed to transform a drained area back into a thriving mire. But there's a catch - the steps have been hopelessly jumbled! What do you think is the most logical order to follow?</p>`,
+      reset: 'Back to start',
+      start: 'Start',
+      orderedSlots: 'Ordered step slots',
+      availableSteps: 'Available steps',
+      stepLabel: 'step',
+      closeInfo: 'Close information dialog',
+      close: 'Close',
+      confirmTitle: 'Done!',
+      confirmMessage: 'Great job! All the steps for mire restoration are now in order!',
+      confirmOrder: 'Confirm',
+      feedbackTitle: 'Done!',
+      feedbackRestart: 'Start again',
+      inactivityTitle: 'Are you still there?',
+      inactivityMessage: 'Would you like to continue or start again?',
+      inactivityContinue: 'Continue',
+      inactivityReset: 'Start again',
+      resetTitle: 'Start again?',
+      resetMessage: 'Are you sure you want to start again?',
+      resetConfirm: 'Yes',
+      resetCancel: 'No',
+      kioskExitConfirm: 'Exit kiosk mode?',
+      infoAlt: 'More information',
+      wrongDrop: [
+        'Sinking into the mire a bit!',
+        'Oops! Off into the woods!',
+        'Not quite the right trail…',
+        'Find another path!'
+      ],
+      feedbackMessages: {
+        correct: 'Looks like you already know a fair bit about mire restoration.',
+        partial: 'Think it through once more. Can these activities really happen in this order?',
+        incorrect: 'Please try again.'
+      }
+    }
+  };
+
+  const languageButtons = Array.from(document.querySelectorAll('.language-btn'));
+  const urlLang = new URLSearchParams(window.location.search).get('lang');
+  const initialUrlLanguage = urlLang && uiTranslations[urlLang] ? urlLang : null;
+  const storedLanguage = localStorage.getItem('siteLanguage');
+  let currentLanguage = initialUrlLanguage || (storedLanguage && uiTranslations[storedLanguage] ? storedLanguage : 'et');
+
+  if (initialUrlLanguage) {
+    localStorage.setItem('siteLanguage', initialUrlLanguage);
+  }
+
   const cardsContainer = document.getElementById('cards-container');
   const placeholderColumn = document.getElementById('placeholder-column');
   const confirmBtn = document.getElementById('confirm-btn');
@@ -176,6 +404,7 @@
     screensaverInterval: null,
     gameCompleted: false,
     welcomeInactivityTimer: null,
+    currentInfoElement: null,
     // Drop tracking for statistics
     dropLog: [],         // Array of {card, slot, result, fromSlot} objects
     totalDrops: 0,       // All drop attempts on slots (correct + incorrect)
@@ -198,13 +427,157 @@
   // Welcome / start screen
   const welcomeScreen = document.getElementById('welcome-screen');
   const startBtn = document.getElementById('start-btn');
+  const gameTitleEl = document.getElementById('game-title');
+  const confirmTitleEl = document.getElementById('confirm-title');
+  const confirmMessageEl = document.getElementById('confirm-message');
+  const feedbackTitleEl = document.getElementById('feedback-title');
+  const inactivityTitleEl = document.getElementById('inactivity-title');
+  const inactivityMessageEl = document.getElementById('inactivity-message');
+  const resetTitleEl = document.getElementById('reset-title');
+  const resetMessageEl = document.getElementById('reset-message');
+  const infoRestartBtn = document.getElementById('info-restart');
+  const confirmOrderBtn = document.getElementById('confirm-order');
+  const feedbackRestartBtn = document.getElementById('feedback-restart');
+  const inactivityContinueBtn = document.getElementById('inactivity-continue');
+  const inactivityResetBtn = document.getElementById('inactivity-reset');
+  const resetConfirmBtn = document.getElementById('reset-confirm');
+  const resetCancelBtn = document.getElementById('reset-cancel');
+  const infoCloseBtn = infoModal.querySelector('.close-btn');
+  const infoCloseIcon = document.getElementById('info-close-icon');
 
   const infoTitleEl = document.getElementById('info-modal-title');
   const infoSubtitleEl = document.getElementById('info-modal-subtitle');
   const infoBodyEl = document.getElementById('info-modal-body');
   const feedbackMessageEl = document.getElementById('feedback-message');
+  const welcomeBodyEl = document.getElementById('welcome-body');
+  const languageSwitcher = document.querySelector('.language-switcher');
 
-  document.getElementById('confirm-order').addEventListener('click', () => {
+  function getLocalizedText(value) {
+    if (!value) return '';
+    if (typeof value === 'string') return value;
+    return value[currentLanguage] || value.et || value.en || '';
+  }
+
+  function getLocalizedInfoHtml(element) {
+    const imageHtml = element.image
+      ? `<img align='right' src='${element.image}' class='modalimg'>`
+      : '';
+    return `${imageHtml}${getLocalizedText(element.infoText)}`;
+  }
+
+  function getLocalizedCardTitle(element) {
+    return getLocalizedText(element.title);
+  }
+
+  function getLocalizedCardSubtitle(element) {
+    return getLocalizedText(element.subtitle);
+  }
+
+  function getUiText() {
+    return uiTranslations[currentLanguage] || uiTranslations.et;
+  }
+
+  function updatePlaceholderLabels() {
+    const ui = getUiText();
+    placeholders.forEach((slot, index) => {
+      const label = `${index + 1}. ${ui.stepLabel}`;
+      slot.dataset.label = label;
+      slot.dataset.emptyLabel = ui.htmlLang === 'et' ? 'Lohista siia' : 'Drag here';
+      slot.setAttribute('aria-label', label);
+    });
+  }
+
+  function updateUiLanguage() {
+    const ui = getUiText();
+
+    document.documentElement.lang = ui.htmlLang;
+    document.title = ui.pageTitle;
+    if (languageSwitcher) {
+      languageSwitcher.setAttribute('aria-label', ui.languageSelector);
+    }
+    const languageEtBtn = document.getElementById('lang-et');
+    const languageEnBtn = document.getElementById('lang-en');
+    if (languageEtBtn) {
+      languageEtBtn.setAttribute('aria-label', ui.languageEtAria);
+      languageEtBtn.setAttribute('title', ui.languageEtTitle);
+    }
+    if (languageEnBtn) {
+      languageEnBtn.setAttribute('aria-label', ui.languageEnAria);
+      languageEnBtn.setAttribute('title', ui.languageEnTitle);
+    }
+    const languageEtImg = languageEtBtn && languageEtBtn.querySelector('img');
+    const languageEnImg = languageEnBtn && languageEnBtn.querySelector('img');
+    if (languageEtImg) languageEtImg.alt = ui.languageEtAlt;
+    if (languageEnImg) languageEnImg.alt = ui.languageEnAlt;
+    screensaverTitle.textContent = ui.gameTitle;
+    gameTitleEl.textContent = ui.gameTitle;
+    if (welcomeBodyEl && ui.welcomeBodyHtml) {
+      welcomeBodyEl.innerHTML = ui.welcomeBodyHtml;
+    }
+    resetBtn.textContent = ui.reset;
+    startBtn.textContent = ui.start;
+    placeholderColumn.setAttribute('aria-label', ui.orderedSlots);
+    cardsContainer.setAttribute('aria-label', ui.availableSteps);
+    infoCloseBtn.setAttribute('aria-label', ui.closeInfo);
+    infoCloseIcon.alt = ui.close;
+    infoRestartBtn.textContent = ui.reset;
+    confirmTitleEl.textContent = ui.confirmTitle;
+    confirmMessageEl.textContent = ui.confirmMessage;
+    confirmOrderBtn.textContent = ui.confirmOrder;
+    feedbackTitleEl.textContent = ui.feedbackTitle;
+    feedbackRestartBtn.textContent = ui.feedbackRestart;
+    inactivityTitleEl.textContent = ui.inactivityTitle;
+    inactivityMessageEl.textContent = ui.inactivityMessage;
+    inactivityContinueBtn.textContent = ui.inactivityContinue;
+    inactivityResetBtn.textContent = ui.inactivityReset;
+    resetTitleEl.textContent = ui.resetTitle;
+    resetMessageEl.textContent = ui.resetMessage;
+    resetConfirmBtn.textContent = ui.resetConfirm;
+    resetCancelBtn.textContent = ui.resetCancel;
+    document.querySelectorAll('.info-icon').forEach((icon) => {
+      icon.alt = ui.infoAlt;
+    });
+
+    state.cards.forEach(({ element, node }) => {
+      const titleNode = node.querySelector('.card-title');
+      const subtitleNode = node.querySelector('.card-subtitle');
+      if (titleNode) {
+        titleNode.textContent = getLocalizedCardTitle(element);
+      }
+      if (subtitleNode) {
+        subtitleNode.textContent = getLocalizedCardSubtitle(element);
+      }
+    });
+
+    if (infoModal.getAttribute('aria-hidden') === 'false' && state.currentInfoElement) {
+      infoTitleEl.textContent = getLocalizedCardTitle(state.currentInfoElement);
+      infoSubtitleEl.textContent = getLocalizedCardSubtitle(state.currentInfoElement);
+      infoBodyEl.innerHTML = getLocalizedInfoHtml(state.currentInfoElement);
+    }
+
+    updatePlaceholderLabels();
+
+    languageButtons.forEach((button) => {
+      const isActive = button.dataset.lang === currentLanguage;
+      button.classList.toggle('active', isActive);
+      button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+  }
+
+  function setLanguage(language) {
+    if (!uiTranslations[language]) return;
+    currentLanguage = language;
+    localStorage.setItem('siteLanguage', language);
+    updateUiLanguage();
+  }
+
+  languageButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      setLanguage(button.dataset.lang);
+    });
+  });
+
+  confirmOrderBtn.addEventListener('click', () => {
     closeModal(confirmModal);
     // Submit statistics and show the communication modal
     sendLog('confirm');
@@ -214,33 +587,27 @@
     });
   });
 
-  document
-    .getElementById('feedback-restart')
-    .addEventListener('click', () => {
-      closeModal(feedbackModal);
-      resetGame();
-    });
+  feedbackRestartBtn.addEventListener('click', () => {
+    closeModal(feedbackModal);
+    resetGame();
+  });
 
   // Handler for "Tagasi algusse" button in completion modal (info-modal)
-  document
-    .getElementById('info-restart')
-    .addEventListener('click', () => {
-      // resetGame() will handle sending statistics if completionModalOpen is true
-      // Just call resetGame which handles everything
-      resetGame();
-    });
+  infoRestartBtn.addEventListener('click', () => {
+    // resetGame() will handle sending statistics if completionModalOpen is true
+    // Just call resetGame which handles everything
+    resetGame();
+  });
 
-  document
-    .getElementById('inactivity-continue')
-    .addEventListener('click', () => {
-      closeModal(inactivityModal);
-      clearTimeout(state.inactivityGraceTimer);
-      state.inactivityGraceTimer = null;
-      state.inactivityModalOpen = false;
-      resetInactivityTimer();
-    });
+  inactivityContinueBtn.addEventListener('click', () => {
+    closeModal(inactivityModal);
+    clearTimeout(state.inactivityGraceTimer);
+    state.inactivityGraceTimer = null;
+    state.inactivityModalOpen = false;
+    resetInactivityTimer();
+  });
 
-  document.getElementById('inactivity-reset').addEventListener('click', () => {
+  inactivityResetBtn.addEventListener('click', () => {
     clearTimeout(state.inactivityGraceTimer);
     state.inactivityGraceTimer = null;
     closeModal(inactivityModal);
@@ -254,7 +621,7 @@
   resetBtn.addEventListener('pointerdown', (e) => {
     if (kioskConfig.enabled) {
       resetBtnBackdoorTimer = setTimeout(async () => {
-        if (confirm('Väljuda kioskirežiimist? / Exit kiosk mode?')) {
+        if (confirm(getUiText().kioskExitConfirm)) {
           // Exit fullscreen first
           if (document.fullscreenElement) {
             try {
@@ -291,6 +658,8 @@
   resetBtn.addEventListener('click', () => {
     openModal(resetModal);
   });
+
+  updateUiLanguage();
 
   document.getElementById('reset-confirm').addEventListener('click', () => {
     closeModal(resetModal);
@@ -368,6 +737,14 @@
   document.getElementById('placeholder-column').classList.add('hidden');
 
   // ============ SCREENSAVER FUNCTIONS ============
+  let screensaverTitleLang = 'en';
+
+  function flipScreensaverTitleLanguage() {
+    screensaverTitleLang = screensaverTitleLang === 'et' ? 'en' : 'et';
+    const nextUi = uiTranslations[screensaverTitleLang] || uiTranslations.et;
+    screensaverTitle.textContent = nextUi.gameTitle;
+  }
+
   function initScreensaver() {
     screensaver.setAttribute('aria-hidden', 'false');
     screensaver.style.display = 'flex';
@@ -391,6 +768,7 @@
   function fadeAndRepositionTitle() {
     screensaverTitle.classList.add('fade-out');
     setTimeout(() => {
+      flipScreensaverTitleLanguage();
       positionScreensaverTitle();
       screensaverTitle.classList.remove('fade-out');
     }, 1000); // Wait for fade out, then reposition and fade in
@@ -522,10 +900,10 @@
   function setupPlaceholders() {
     console.log('setupPlaceholders called, placeholders:', placeholders.length);
     placeholders.forEach((slot, index) => {
-      slot.dataset.label = `${index + 1}. samm`;
       slot.dataset.cardId = '';
       slot.classList.add('empty');
     });
+    updatePlaceholderLabels();
   }
 
   function initializeGame() {
@@ -572,17 +950,17 @@
 
       const title = document.createElement('div');
       title.className = 'card-title';
-      title.textContent = element.title;
+      title.textContent = getLocalizedCardTitle(element);
       card.appendChild(title);
 
       const subtitle = document.createElement('div');
       subtitle.className = 'card-subtitle';
-      subtitle.textContent = element.subtitle;
+      subtitle.textContent = getLocalizedCardSubtitle(element);
       card.appendChild(subtitle);
 
       const infoIcon = document.createElement('img');
       infoIcon.src = 'assets/icons/info.svg';
-      infoIcon.alt = 'More information';
+      infoIcon.alt = getUiText().infoAlt;
       infoIcon.className = 'info-icon';
       card.appendChild(infoIcon);
 
@@ -1074,12 +1452,7 @@
     });
 
     // Show toast with random feedback message
-    const feedbackMessages = state.data.feedback.wrongDrop || [
-      "Kisub väheke rappa",
-      "Uups! See läks veidi metsa", 
-      "Mitte päris nii…",
-      "Proovi uuesti!"
-    ];
+    const feedbackMessages = getUiText().wrongDrop;
     const randomMessage = feedbackMessages[Math.floor(Math.random() * feedbackMessages.length)];
     showToast(randomMessage);
   }
@@ -1271,9 +1644,10 @@
     }
 
     // Show the info modal with special card content
-    infoTitleEl.textContent = specialElement.title;
-    infoSubtitleEl.textContent = specialElement.subtitle;
-    infoBodyEl.innerHTML = specialElement.info;
+    state.currentInfoElement = specialElement;
+    infoTitleEl.textContent = getLocalizedCardTitle(specialElement);
+    infoSubtitleEl.textContent = getLocalizedCardSubtitle(specialElement);
+    infoBodyEl.innerHTML = getLocalizedInfoHtml(specialElement);
     
     // Show the restart button in info modal for completion
     const infoModalActions = document.getElementById('info-modal-actions');
@@ -1443,7 +1817,7 @@
   function evaluateSequence() {
     if (!state.data) return;
     const ids = placeholders.map((slot) => slot.dataset.cardId);
-    const { validationRules = {}, feedback = {} } = state.data;
+    const { validationRules = {} } = state.data;
     const phases = validationRules.phases || [];
 
     let mistakes = 0;
@@ -1492,15 +1866,17 @@
     let result;
     let message;
 
+    const localizedFeedback = getUiText().feedbackMessages;
+
     if (mistakes === 0) {
       result = 'correct';
-      message = feedback.correct || 'Correct!';
+      message = localizedFeedback.correct;
     } else if (mistakes <= 2) {
       result = 'partial';
-      message = feedback.partial || 'Almost there, a few steps are out of place.';
+      message = localizedFeedback.partial;
     } else {
       result = 'incorrect';
-      message = feedback.incorrect || 'Please try again.';
+      message = localizedFeedback.incorrect;
     }
 
     feedbackMessageEl.textContent = message;
@@ -1513,9 +1889,10 @@
   }
 
   function openInfoModal(element) {
-    infoTitleEl.textContent = element.title;
-    infoSubtitleEl.textContent = element.subtitle;
-    infoBodyEl.innerHTML = element.info;
+    state.currentInfoElement = element;
+    infoTitleEl.textContent = getLocalizedCardTitle(element);
+    infoSubtitleEl.textContent = getLocalizedCardSubtitle(element);
+    infoBodyEl.innerHTML = getLocalizedInfoHtml(element);
     openModal(infoModal);
   }
 
@@ -1538,6 +1915,9 @@
     }
     if (modal === inactivityModal) {
       state.inactivityModalOpen = false;
+    }
+    if (modal === infoModal) {
+      state.currentInfoElement = null;
     }
   }
 

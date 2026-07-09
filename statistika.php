@@ -29,24 +29,124 @@ if (function_exists('date_default_timezone_set')) {
     date_default_timezone_set($tz);
 }
 
+$lang = (isset($_GET['lang']) && $_GET['lang'] === 'en') ? 'en' : 'et';
+
+$i18n = [
+    'et' => [
+        'page_title' => 'Soo Taasteplaan - Statistika',
+        'header' => '📊 Soo Taasteplaan - Statistika',
+        'updated' => 'Viimati uuendatud:',
+        'total_sessions' => 'Kokku sessioone:',
+        'last_result' => 'Viimane tulemus:',
+        'no_data_title' => 'Andmeid pole veel',
+        'no_data_desc' => 'Mängu logisid ei ole veel kogutud või fail <code>game_logs.csv</code> ei ole leitav.',
+        'results_distribution' => '🎯 Tulemuste jaotus',
+        'summary' => '📋 Kokkuvõte',
+        'th_result' => 'Tulemus',
+        'th_count' => 'Arv',
+        'th_percent' => '%',
+        'th_avg_duration' => 'Kesk. kestus',
+        'total' => 'Kokku',
+        'dynamics' => '📈 Dünaamika ajas',
+        'last_week' => 'Viimane nädal',
+        'last_month' => 'Viimane kuu',
+        'all' => 'Kõik',
+        'result_percentages' => 'Tulemuste protsendid',
+        'sessions_count' => 'Sessioonide arv',
+        'placement' => '🎲 Kaartide paigutus slottidesse',
+        'placement_subtitle_prefix' => 'Näitab, mitu korda iga kaart paigutati igasse slotti (ainult lõpetatud sessioonid:',
+        'placement_subtitle_suffix' => ')',
+        'legend_correct' => 'Õige positsioon',
+        'legend_partial' => 'Osaliselt õige (±1)',
+        'legend_incorrect' => 'Vale positsioon',
+        'th_card' => 'Kaart',
+        'slot_label' => 'slott',
+        'chart_sessions' => 'Sessioonid',
+        'chart_count' => 'Arv',
+        'result_correct' => 'Õige',
+        'result_partial' => 'Osaliselt',
+        'result_incorrect' => 'Vale',
+        'result_abandoned' => 'Katkestatud',
+        'lang_et' => 'Eesti',
+        'lang_en' => 'English'
+    ],
+    'en' => [
+        'page_title' => 'Mire Restoration Plan - Statistics',
+        'header' => '📊 Mire Restoration Plan - Statistics',
+        'updated' => 'Last updated:',
+        'total_sessions' => 'Total sessions:',
+        'last_result' => 'Latest result:',
+        'no_data_title' => 'No data yet',
+        'no_data_desc' => 'Game logs have not been collected yet or the file <code>game_logs.csv</code> is not available.',
+        'results_distribution' => '🎯 Result distribution',
+        'summary' => '📋 Summary',
+        'th_result' => 'Result',
+        'th_count' => 'Count',
+        'th_percent' => '%',
+        'th_avg_duration' => 'Avg duration',
+        'total' => 'Total',
+        'dynamics' => '📈 Trends over time',
+        'last_week' => 'Last week',
+        'last_month' => 'Last month',
+        'all' => 'All',
+        'result_percentages' => 'Result percentages',
+        'sessions_count' => 'Session count',
+        'placement' => '🎲 Card placement by slot',
+        'placement_subtitle_prefix' => 'Shows how many times each card was placed in each slot (completed sessions only:',
+        'placement_subtitle_suffix' => ')',
+        'legend_correct' => 'Correct position',
+        'legend_partial' => 'Partially correct (±1)',
+        'legend_incorrect' => 'Incorrect position',
+        'th_card' => 'Card',
+        'slot_label' => 'slot',
+        'chart_sessions' => 'Sessions',
+        'chart_count' => 'Count',
+        'result_correct' => 'Correct',
+        'result_partial' => 'Partial',
+        'result_incorrect' => 'Incorrect',
+        'result_abandoned' => 'Abandoned',
+        'lang_et' => 'Eesti',
+        'lang_en' => 'English'
+    ]
+];
+
+$t = $i18n[$lang];
+
 $csvFile = __DIR__ . '/game_logs.csv';
 $cardIds = [
     'tahame_taastada', 'kes_on_omanik', 'mis_on_lugu', 'palju_raha', 'milline_praegu',
     'arvuti_mudel', 'taastamiskava', 'ehitusprojekt', 'teoks_tegemine', 'jarelevalve', 'suhtlus'
 ];
-$cardTitles = [
-    'tahame_taastada' => 'Tahaks soo taastada',
-    'kes_on_omanik' => 'Kes on omanik?',
-    'mis_on_lugu' => 'Milline on ajalugu?',
-    'palju_raha' => 'Kui palju on vaja raha?',
-    'milline_praegu' => 'Kes siin elavad?',
-    'arvuti_mudel' => 'Katseta virtuaalselt',
-    'taastamiskava' => 'Taastamiskava koostamine',
-    'ehitusprojekt' => 'Ehitusprojekti tellimine',
-    'teoks_tegemine' => 'Taastamistööd maastikul',
-    'jarelevalve' => 'Mis saab edasi?',
-    'suhtlus' => 'Mida inimesed arvavad?'
+$cardTitlesByLang = [
+    'et' => [
+        'tahame_taastada' => 'Tahaks soo taastada',
+        'kes_on_omanik' => 'Kes on omanik?',
+        'mis_on_lugu' => 'Milline on ajalugu?',
+        'palju_raha' => 'Kui palju on vaja raha?',
+        'milline_praegu' => 'Kes siin elavad?',
+        'arvuti_mudel' => 'Katseta virtuaalselt',
+        'taastamiskava' => 'Taastamiskava koostamine',
+        'ehitusprojekt' => 'Ehitusprojekti tellimine',
+        'teoks_tegemine' => 'Taastamistööd maastikul',
+        'jarelevalve' => 'Mis saab edasi?',
+        'suhtlus' => 'Mida inimesed arvavad?'
+    ],
+    'en' => [
+        'tahame_taastada' => 'We want our mire back',
+        'kes_on_omanik' => 'Who is the owner?',
+        'mis_on_lugu' => 'Uncover the history?',
+        'palju_raha' => 'Secure the funding',
+        'milline_praegu' => 'Who lives here?',
+        'arvuti_mudel' => 'Run a virtual test',
+        'taastamiskava' => 'Draft the restoration plan',
+        'ehitusprojekt' => 'Get the engineering design',
+        'teoks_tegemine' => 'Restoration on the ground',
+        'jarelevalve' => "What's next?",
+        'suhtlus' => 'What do people think?'
+    ]
 ];
+
+$cardTitles = $cardTitlesByLang[$lang];
 
 // Correct cards for each position (based on validationRules)
 $correctByPosition = [
@@ -201,11 +301,11 @@ foreach ($crossTable as $cardId => $slots) {
 // ============ OUTPUT HTML ============
 ?>
 <!DOCTYPE html>
-<html lang="et">
+<html lang="<?= htmlspecialchars($lang) ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Soo Taasteplaan - Statistika</title>
+    <title><?= htmlspecialchars($t['page_title']) ?></title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * { box-sizing: border-box; }
@@ -358,6 +458,35 @@ foreach ($crossTable as $cardId => $slots) {
             color: #666;
             font-size: 0.9rem;
         }
+
+        .header-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            gap: 0.5rem;
+        }
+
+        .lang-btn {
+            padding: 0.4rem 0.7rem;
+            border: 1px solid #3f51b5;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #3f51b5;
+            background: #fff;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn.active {
+            background: #3f51b5;
+            color: #fff;
+        }
         
         @media (max-width: 768px) {
             .row { flex-direction: column; }
@@ -367,7 +496,13 @@ foreach ($crossTable as $cardId => $slots) {
 </head>
 <body>
     <div class="dashboard">
-        <h1>📊 Soo Taasteplaan - Statistika</h1>
+        <div class="header-row">
+            <div class="lang-switch">
+                <a class="lang-btn <?= $lang === 'et' ? 'active' : '' ?>" href="?lang=et"><?= htmlspecialchars($t['lang_et']) ?></a>
+                <a class="lang-btn <?= $lang === 'en' ? 'active' : '' ?>" href="?lang=en"><?= htmlspecialchars($t['lang_en']) ?></a>
+            </div>
+        </div>
+        <h1><?= htmlspecialchars($t['header']) ?></h1>
         <?php
         // Find last submission time (latest session datetime)
         $lastSubmission = '';
@@ -381,36 +516,41 @@ foreach ($crossTable as $cardId => $slots) {
             }
         }
         ?>
-        <p class="subtitle">Viimati uuendatud: <?= date('d.m.Y H:i') ?> | Kokku sessioone: <?= count($sessions) ?> | Viimane tulemus: <?= htmlspecialchars($lastSubmission) ?></p>
+        <p class="subtitle"><?= htmlspecialchars($t['updated']) ?> <?= date('d.m.Y H:i') ?> | <?= htmlspecialchars($t['total_sessions']) ?> <?= count($sessions) ?> | <?= htmlspecialchars($t['last_result']) ?> <?= htmlspecialchars($lastSubmission) ?></p>
         
         <?php if (count($sessions) === 0): ?>
         <div class="card no-data">
-            <h3>Andmeid pole veel</h3>
-            <p>Mängu logisid ei ole veel kogutud või fail <code>game_logs.csv</code> ei ole leitav.</p>
+            <h3><?= htmlspecialchars($t['no_data_title']) ?></h3>
+            <p><?= $t['no_data_desc'] ?></p>
         </div>
         <?php else: ?>
         
         <!-- Overview Row -->
         <div class="row">
             <div class="card">
-                <h3>🎯 Tulemuste jaotus</h3>
+                <h3><?= htmlspecialchars($t['results_distribution']) ?></h3>
                 <div class="chart-container">
                     <canvas id="pieChart"></canvas>
                 </div>
             </div>
             
             <div class="card">
-                <h3>📋 Kokkuvõte</h3>
+                <h3><?= htmlspecialchars($t['summary']) ?></h3>
                 <table>
                     <tr>
-                        <th>Tulemus</th>
-                        <th>Arv</th>
-                        <th>%</th>
-                        <th>Kesk. kestus</th>
+                        <th><?= htmlspecialchars($t['th_result']) ?></th>
+                        <th><?= htmlspecialchars($t['th_count']) ?></th>
+                        <th><?= htmlspecialchars($t['th_percent']) ?></th>
+                        <th><?= htmlspecialchars($t['th_avg_duration']) ?></th>
                     </tr>
                     <?php 
                     $total = array_sum($counts);
-                    $labels = ['correct' => 'Õige', 'partial' => 'Osaliselt', 'incorrect' => 'Vale', 'abandoned' => 'Katkestatud'];
+                    $labels = [
+                        'correct' => $t['result_correct'],
+                        'partial' => $t['result_partial'],
+                        'incorrect' => $t['result_incorrect'],
+                        'abandoned' => $t['result_abandoned']
+                    ];
                     foreach ($counts as $key => $count): 
                         $pct = $total > 0 ? round($count / $total * 100, 1) : 0;
                     ?>
@@ -422,7 +562,7 @@ foreach ($crossTable as $cardId => $slots) {
                     </tr>
                     <?php endforeach; ?>
                     <tr style="font-weight: bold; background: #f0f0f0;">
-                        <td>Kokku</td>
+                        <td><?= htmlspecialchars($t['total']) ?></td>
                         <td><?= $total ?></td>
                         <td>100%</td>
                         <td>-</td>
@@ -432,24 +572,24 @@ foreach ($crossTable as $cardId => $slots) {
         </div>
         
         <!-- Time Series -->
-        <h2>📈 Dünaamika ajas</h2>
+        <h2><?= htmlspecialchars($t['dynamics']) ?></h2>
         
         <div class="period-selector">
-            <button class="active" data-period="week">Viimane nädal</button>
-            <button data-period="month">Viimane kuu</button>
-            <button data-period="all">Kõik</button>
+            <button class="active" data-period="week"><?= htmlspecialchars($t['last_week']) ?></button>
+            <button data-period="month"><?= htmlspecialchars($t['last_month']) ?></button>
+            <button data-period="all"><?= htmlspecialchars($t['all']) ?></button>
         </div>
         
         <div class="row">
             <div class="card">
-                <h3>Tulemuste protsendid</h3>
+                <h3><?= htmlspecialchars($t['result_percentages']) ?></h3>
                 <div class="chart-container">
                     <canvas id="percentChart"></canvas>
                 </div>
             </div>
             
             <div class="card">
-                <h3>Sessioonide arv</h3>
+                <h3><?= htmlspecialchars($t['sessions_count']) ?></h3>
                 <div class="chart-container">
                     <canvas id="countChart"></canvas>
                 </div>
@@ -457,30 +597,30 @@ foreach ($crossTable as $cardId => $slots) {
         </div>
         
         <!-- Cross Table -->
-        <h2>🎲 Kaartide paigutus slottidesse</h2>
-        <p class="subtitle">Näitab, mitu korda iga kaart paigutati igasse slotti (ainult lõpetatud sessioonid: <?= count($completedSessions) ?>)</p>
+        <h2><?= htmlspecialchars($t['placement']) ?></h2>
+        <p class="subtitle"><?= htmlspecialchars($t['placement_subtitle_prefix']) ?> <?= count($completedSessions) ?><?= htmlspecialchars($t['placement_subtitle_suffix']) ?></p>
         
         <div class="legend">
             <div class="legend-item">
                 <div class="legend-color" style="background: rgba(76, 175, 80, 0.7);"></div>
-                <span>Õige positsioon</span>
+                <span><?= htmlspecialchars($t['legend_correct']) ?></span>
             </div>
             <div class="legend-item">
                 <div class="legend-color" style="background: rgba(33, 150, 243, 0.7);"></div>
-                <span>Osaliselt õige (±1)</span>
+                <span><?= htmlspecialchars($t['legend_partial']) ?></span>
             </div>
             <div class="legend-item">
                 <div class="legend-color" style="background: rgba(244, 67, 54, 0.7);"></div>
-                <span>Vale positsioon</span>
+                <span><?= htmlspecialchars($t['legend_incorrect']) ?></span>
             </div>
         </div>
         
         <div class="card cross-table">
             <table>
                 <tr>
-                    <th class="card-name">Kaart</th>
+                    <th class="card-name"><?= htmlspecialchars($t['th_card']) ?></th>
                     <?php for ($i = 1; $i <= 10; $i++): ?>
-                    <th><?= $i ?>. slott</th>
+                    <th><?= $i ?>. <?= htmlspecialchars($t['slot_label']) ?></th>
                     <?php endfor; ?>
                 </tr>
                 <?php foreach ($canonicalOrder as $rowIndex => $cardId): ?>
@@ -510,6 +650,14 @@ foreach ($crossTable as $cardId => $slots) {
     // Data from PHP
     const counts = <?= json_encode($counts) ?>;
     const dailyData = <?= json_encode($dailyData) ?>;
+    const uiText = <?= json_encode([
+        'sessions' => $t['chart_sessions'],
+        'count' => $t['chart_count'],
+        'correct' => $t['result_correct'],
+        'partial' => $t['result_partial'],
+        'incorrect' => $t['result_incorrect'],
+        'abandoned' => $t['result_abandoned']
+    ]) ?>;
     
     // Colors
     const colors = {
@@ -520,10 +668,10 @@ foreach ($crossTable as $cardId => $slots) {
     };
     
     const labels = {
-        correct: 'Õige',
-        partial: 'Osaliselt',
-        incorrect: 'Vale',
-        abandoned: 'Katkestatud'
+        correct: uiText.correct,
+        partial: uiText.partial,
+        incorrect: uiText.incorrect,
+        abandoned: uiText.abandoned
     };
     
     // Pie Chart
@@ -627,7 +775,7 @@ foreach ($crossTable as $cardId => $slots) {
             data: {
                 labels: chartLabels,
                 datasets: [{
-                    label: 'Sessioonid',
+                    label: uiText.sessions,
                     data: countData,
                     backgroundColor: 'rgba(63, 81, 181, 0.7)',
                     borderColor: 'rgba(63, 81, 181, 1)',
@@ -638,7 +786,7 @@ foreach ($crossTable as $cardId => $slots) {
                 responsive: true,
                 maintainAspectRatio: false,
                 scales: {
-                    y: { beginAtZero: true, title: { display: true, text: 'Arv' } }
+                    y: { beginAtZero: true, title: { display: true, text: uiText.count } }
                 },
                 plugins: { legend: { display: false } }
             }
