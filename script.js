@@ -21,15 +21,15 @@
       "image": "assets/images/1v1.jpg",
       "title": {
         "et": "Tahaks soo taastada",
-        "en": "We want our mire back"
+        "en": "There is a wish to restore the mire"
       },
       "subtitle": {
-        "et": "Kohalikud inimesed on üldiselt nõus, et kodulähedane soo tuleks taastada.",
+        "et": "Algavad arutelud kodulähedase soo taastamise üle.",
         "en": "Local residents are in favor of restoring the mire near their village."
       },
       "infoText": {
-        "et": `<p>Enne, kui turbaalal saab teha töid soo taastumiseks, on vaja uurida, planeerida, rääkida ja arutada, kuidas taastamistöödest oleks võimalikult palju kasu ja võimalikult vähe tüli.</p><p>Osa inimesi on ilmselt taastamistööde mõtte poolt, osa on vastu ja osal on ükskõik. Nõnda on taastamisel vaja arvestada nii kirjutatud kui ka kirjutamata reeglitega.</p><p>Kui külaelanikud on otsustanud taastamismõtetega edasi liikuda, tuleks luua näiteks mittetulundusühing või pöörduda mõne teise asutuse poole, kes saaks kogukonda aidata või esindada.</p>`,
-        "en": `<p>Before restoration work can begin on a peatland, we need to research, plan, and discuss how to bring the most benefit with the least amount of trouble.</p><p>Some people will support the restoration, some will oppose it, and others won't care. Therefore, both written and unwritten rules must be factored into the project.</p><p>If the villagers decide to move forward, it might be useful to establish a non-profit organization or reach out to an agency that can help represent the community.</p>`
+        "et": `<p>Enne, kui turbaalal saab teha töid soo taastumiseks, on vaja uurida, planeerida, rääkida ja arutada, kuidas taastamistöödest oleks võimalikult palju kasu ja võimalikult vähe tüli.</p><p>Osa inimesi on ilmselt taastamistööde mõtte poolt, osa on vastu ja osal on ükskõik. Nõnda on taastamisel vaja arvestada nii kirjutatud kui ka kirjutamata reeglitega.</p><p>Kui külaelanikud on otsustanud taastamismõtetega edasi liikuda, tuleks pöörduda kohaliku omavalitsuse poole, luua näiteks mittetulundusühing või pöörduda mõne teise asutuse poole, kes saaks kogukonda aidata või esindada.</p>`,
+        "en": `<p>Before restoration work can begin on a peatland, we need to research, plan, and discuss how to bring the most benefit with the least amount of trouble.</p><p>Some people will support the restoration, some will oppose it, and others won't care. Therefore, both written and unwritten rules must be factored into the project.</p><p>If the villagers decide to move forward, it might be useful to reach out to a local municipality, establish a non-profit organization or reach out to an agency that can help represent the community.</p>`
       },
       "special": false,
       "autoComm": true
@@ -377,6 +377,7 @@
   }
 
   const cardsContainer = document.getElementById('cards-container');
+  const gameContainer = document.getElementById('game-container');
   const placeholderColumn = document.getElementById('placeholder-column');
   const confirmBtn = document.getElementById('confirm-btn');
 
@@ -753,11 +754,12 @@
   }
 
   function positionScreensaverTitle() {
-    const padding = 50;
-    const maxX = window.innerWidth - screensaverTitle.offsetWidth - padding;
-    const maxY = window.innerHeight - screensaverTitle.offsetHeight - padding;
-    const x = Math.random() * Math.max(maxX, padding) + padding / 2;
-    const y = Math.random() * Math.max(maxY, padding) + padding / 2;
+    const { margin } = fitScreensaverTitle();
+    const titleRect = screensaverTitle.getBoundingClientRect();
+    const maxX = Math.max(margin, window.innerWidth - titleRect.width - margin);
+    const maxY = Math.max(margin, window.innerHeight - titleRect.height - margin);
+    const x = margin + Math.random() * (maxX - margin);
+    const y = margin + Math.random() * (maxY - margin);
     screensaverTitle.style.left = `${x}px`;
     screensaverTitle.style.top = `${y}px`;
   }
@@ -770,6 +772,49 @@
       screensaverTitle.classList.remove('fade-out');
     }, 1000); // Wait for fade out, then reposition and fade in
   }
+
+  function fitScreensaverTitle() {
+    const viewportSize = Math.min(window.innerWidth, window.innerHeight);
+    const margin = Math.min(50, Math.max(4, Math.floor(viewportSize * 0.05)));
+    const padding = Math.min(32, Math.max(4, Math.floor(viewportSize * 0.02)));
+    const maxWidth = Math.max(1, window.innerWidth - margin * 2);
+    const maxHeight = Math.max(1, window.innerHeight - margin * 2);
+
+    screensaverTitle.style.padding = `${padding}px`;
+    screensaverTitle.style.maxWidth = `${maxWidth}px`;
+    screensaverTitle.style.maxHeight = 'none';
+    screensaverTitle.style.overflow = 'visible';
+    screensaverTitle.style.wordSpacing = '';
+    screensaverTitle.style.fontSize = '';
+
+    let fontSize = parseFloat(getComputedStyle(screensaverTitle).fontSize);
+    const minimumFontSize = 8;
+    const fitsViewport = () => {
+      const titleRect = screensaverTitle.getBoundingClientRect();
+      return titleRect.width <= maxWidth && titleRect.height <= maxHeight;
+    };
+
+    while (!fitsViewport() && fontSize > minimumFontSize) {
+      fontSize = Math.max(minimumFontSize, fontSize * 0.9);
+      screensaverTitle.style.fontSize = `${fontSize}px`;
+    }
+
+    if (!fitsViewport()) {
+      screensaverTitle.style.wordSpacing = 'normal';
+      while (!fitsViewport() && fontSize > minimumFontSize) {
+        fontSize = Math.max(minimumFontSize, fontSize * 0.9);
+        screensaverTitle.style.fontSize = `${fontSize}px`;
+      }
+    }
+
+    return { margin };
+  }
+
+  window.addEventListener('resize', () => {
+    if (screensaver.getAttribute('aria-hidden') === 'false') {
+      positionScreensaverTitle();
+    }
+  });
 
   function dismissScreensaver() {
     if (screensaver.getAttribute('aria-hidden') === 'true') return;
@@ -1022,6 +1067,11 @@
 
   function handlePointerDown(event) {
     const card = event.currentTarget;
+    if (state.drag) {
+      event.preventDefault();
+      return;
+    }
+
     const isInfo = event.target.classList.contains('info-icon');
     if (isInfo) {
       return;
@@ -1073,6 +1123,7 @@
     card.style.pointerEvents = 'none';
 
     state.drag = {
+        pointerId: event.pointerId,
       card,
       offsetX,
       offsetY,
@@ -1088,11 +1139,13 @@
   }
 
   function handlePointerMove(event) {
-    if (!state.drag) return;
+    if (!state.drag || state.drag.pointerId !== event.pointerId) return;
     const { card, offsetX, offsetY } = state.drag;
 
     const newLeft = event.clientX - offsetX;
-    const newTop = event.clientY - offsetY;
+    const proposedTop = event.clientY - offsetY;
+    const gameRect = gameContainer.getBoundingClientRect();
+    const newTop = Math.max(proposedTop, gameRect.top);
 
     card.style.left = `${newLeft}px`;
     card.style.top = `${newTop}px`;
@@ -1103,7 +1156,7 @@
   }
 
   function handlePointerUp(event) {
-    if (!state.drag) return;
+    if (!state.drag || state.drag.pointerId !== event.pointerId) return;
     const { card } = state.drag;
     try { card.releasePointerCapture(event.pointerId); } catch (_) {}
     document.removeEventListener('pointermove', handlePointerMove, true);
@@ -1114,7 +1167,7 @@
   }
 
   function handlePointerCancel(event) {
-    if (!state.drag) return;
+    if (!state.drag || state.drag.pointerId !== event.pointerId) return;
     const { card, originSlotIndex } = state.drag;
     try { card.releasePointerCapture(event.pointerId); } catch (_) {}
     document.removeEventListener('pointermove', handlePointerMove, true);
@@ -1141,7 +1194,7 @@
     if (!state.drag) return;
     if (e.key === 'Escape') {
       // Synthesise a cancel
-      handlePointerCancel({ pointerId: 0 });
+      handlePointerCancel({ pointerId: state.drag.pointerId });
     }
   }
 
@@ -1252,6 +1305,7 @@
         // Log the failed drop attempt
         logDrop(cardId, null, 'fail', originSlotIndex);
         returnCardToPool(card);
+        dropped = true;
       } else {
         // Dropped elsewhere (pool or outside), snap to previous pool position
         // This is not a failed drop - user just moved card within the pool

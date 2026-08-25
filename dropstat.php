@@ -139,7 +139,7 @@ $cardTitlesByLang = [
         'jarelevalve' => 'Mis saab edasi?'
     ],
     'en' => [
-        'tahame_taastada' => 'We want our mire back',
+        'tahame_taastada' => 'There is a wish to restore the mire',
         'kes_on_omanik' => 'Who is the owner?',
         'mis_on_lugu' => 'Uncover the history?',
         'palju_raha' => 'Secure the funding',
