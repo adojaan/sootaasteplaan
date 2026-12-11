@@ -1142,10 +1142,21 @@
     if (!state.drag || state.drag.pointerId !== event.pointerId) return;
     const { card, offsetX, offsetY } = state.drag;
 
-    const newLeft = event.clientX - offsetX;
-    const proposedTop = event.clientY - offsetY;
     const gameRect = gameContainer.getBoundingClientRect();
-    const newTop = Math.max(proposedTop, gameRect.top);
+    const width = card.offsetWidth;
+    const height = card.offsetHeight;
+    let newLeft = event.clientX - offsetX;
+    let newTop = event.clientY - offsetY;
+
+    if (isCompactLayout()) {
+      // Kitsas vaates võib pool kaardist ekraani servast üle minna
+      newLeft = Math.min(Math.max(newLeft, -width / 2), window.innerWidth - width / 2);
+      newTop = Math.min(Math.max(newTop, gameRect.top), window.innerHeight - height / 2);
+    } else {
+      // Laias vaates jääb kaart lohistamisel tervenisti mänguala sisse
+      newLeft = Math.min(Math.max(newLeft, gameRect.left), Math.max(gameRect.left, gameRect.right - width));
+      newTop = Math.min(Math.max(newTop, gameRect.top), Math.max(gameRect.top, gameRect.bottom - height));
+    }
 
     card.style.left = `${newLeft}px`;
     card.style.top = `${newTop}px`;
@@ -1231,16 +1242,14 @@
       tries++;
     } while (!ok && tries < 50);
     
-    card.style.left = `${left}px`;
-    card.style.top = `${top}px`;
     card.style.position = 'absolute';
     card.style.width = '';
     card.style.height = '';
     card.style.margin = '';
     card.dataset.slotIndex = '';
-    card.dataset.poolLeft = String(left);
-    card.dataset.poolTop = String(top);
     cardsContainer.appendChild(card);
+    // Juhuslik koht arvestab 180px kaardiga, aga kaart võib olla laiem
+    setPoolPosition(card, left, top);
   }
 
   function finalizeDrop(clientX, clientY) {
@@ -1810,17 +1819,57 @@
     onComplete();
   }
 
+  // Kitsas vaade, kus mänguala on üksteise all (sama piir mis style.css-is)
+  function isCompactLayout() {
+    return window.matchMedia('(max-width: 1100px)').matches;
+  }
+
+  // Paneb kaardi kaartide alale nii, et see ei kaoks nähtavalt alalt.
+  // Laias vaates jääb kaart tervenisti ala sisse, kitsas vaates võib pool
+  // kaardist üle serva minna. Kaart peab olema juba cardsContainer-is.
+  function setPoolPosition(card, left, top) {
+    const areaW = cardsContainer.clientWidth;
+    const areaH = cardsContainer.clientHeight;
+
+    // Peidetud ala mõõte pole, siis jäta asukoht nii nagu on
+    if (areaW > 0 && areaH > 0) {
+      const width = card.offsetWidth;
+      const height = card.offsetHeight;
+      const overX = isCompactLayout() ? width / 2 : 0;
+      const overY = isCompactLayout() ? height / 2 : 0;
+      const maxLeft = Math.max(-overX, areaW - width + overX);
+      const maxTop = Math.max(0, areaH - height + overY);
+      left = Math.min(Math.max(left, -overX), maxLeft);
+      top = Math.min(Math.max(top, 0), maxTop);
+    }
+
+    card.style.left = `${left}px`;
+    card.style.top = `${top}px`;
+    card.dataset.poolLeft = String(left);
+    card.dataset.poolTop = String(top);
+  }
+
+  // Kontrollib kõigi alal olevate kaartide asukoha üle, nt akna suuruse muutmisel
+  function clampPoolCards() {
+    state.cards.forEach(({ node }) => {
+      if (node.dataset.slotIndex || node.parentElement !== cardsContainer) return;
+      if (node.classList.contains('dragging')) return;
+      setPoolPosition(node, parseFloat(node.style.left || '0'), parseFloat(node.style.top || '0'));
+    });
+  }
+
+  window.addEventListener('resize', clampPoolCards);
+
   function snapToPoolPosition(card) {
     const poolLeft = parseFloat(card.dataset.poolLeft || '0');
     const poolTop = parseFloat(card.dataset.poolTop || '0');
-    card.style.left = `${poolLeft}px`;
-    card.style.top = `${poolTop}px`;
     card.style.position = 'absolute';
     card.style.width = '';
     card.style.height = '';
     card.style.margin = '';
     card.dataset.slotIndex = '';
     cardsContainer.appendChild(card);
+    setPoolPosition(card, poolLeft, poolTop);
   }
 
   function storePoolPosition(card) {
@@ -1830,16 +1879,13 @@
     const relLeft = cardRect.left - containerRect.left + cardsContainer.scrollLeft;
     const relTop = cardRect.top - containerRect.top + cardsContainer.scrollTop;
 
-    card.dataset.poolLeft = String(Math.max(0, relLeft));
-    card.dataset.poolTop = String(Math.max(0, relTop));
     card.style.position = 'absolute';
-    card.style.left = `${relLeft}px`;
-    card.style.top = `${relTop}px`;
     card.style.width = '';
     card.style.height = '';
     card.style.margin = '';
     card.dataset.slotIndex = '';
     cardsContainer.appendChild(card);
+    setPoolPosition(card, relLeft, relTop);
   }
 
   function checkCompletion() {
